@@ -1,326 +1,72 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kglow Skincare and Spa</title>
-  <style>
-    :root{
-      --green:#00a65a;
-      --dark:#03643a;
-      --muted:#6b8178;
-      --bg:#ffffff;
-    }
-    *{box-sizing:border-box}
-    body{
-      font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      margin:0;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased;
-    }
-    header{
-      background:linear-gradient(90deg,var(--dark),var(--green));
-      color:white;padding:28px 16px;text-align:center;
-    }
-    .header-logo{width:120px;height:auto;border-radius:12px;background:white;padding:8px;display:inline-block}
-    h1{margin:12px 0 6px;font-size:24px;letter-spacing:0.2px}
-    .lead{margin:0;font-size:15px;opacity:0.95}
-    .container{max-width:980px;margin:18px auto;padding:0 16px}
-    .section{padding:22px 0;border-bottom:1px solid #f0f4f2}
-    h2{color:var(--dark);margin:0 0 12px;font-size:20px}
-    h3{margin-bottom:10px;color:var(--dark)}
-    .card{background:#fbfffb;border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid #e7f6ed}
-    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    @media(max-width:760px){.service-grid{grid-template-columns:1fr}}
-    .price{float:right;background:var(--green);color:white;padding:6px 10px;border-radius:8px;font-weight:600}
-    .btn{background:var(--green);color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer}
-    .btn:hover{background:#00994d}
-    footer{background:#f7fffb;padding:18px;text-align:center;color:var(--muted);font-size:14px}
-    .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;z-index:999}
-    .popup .box{background:white;padding:18px;border-radius:12px;max-width:420px;width:92%;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,0.15)}
-    .input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eee8;margin:8px 0}
-    .small{font-size:13px;color:var(--muted)}
-    .service-img{width:100%;height:170px;object-fit:cover;border-radius:8px;margin-bottom:8px}
-    .service-block{padding:10px}
-    .book-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
-    .service-title{display:flex;flex-direction:column;align-items:flex-start}
-    .note{font-size:13px;color:var(--muted);margin-top:8px}
-  </style>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KGlow Skincare and Spa</title>
+<style>
+:root{--green:#174b37;--green2:#236348;--cream:#fbf8f0;--gold:#b99a58;--muted:#68766e}*{box-sizing:border-box}body{margin:0;background:#fffdf8;color:#24382e;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}header{background:var(--green);color:white;text-align:center;padding:26px 16px}.header-logo{width:112px;background:white;border-radius:12px;padding:7px;margin:auto}.header-logo img{width:100%;display:block}.lead{margin:4px 0 0;color:#e9f0e9}.container{max-width:1050px;margin:auto;padding:0 16px}.intro{text-align:center;padding:26px 0 16px}.intro h1{margin:0;color:var(--green)}.intro p{color:var(--muted);margin:6px auto;max-width:650px}.switcher{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}.switcher button{border:1px solid var(--green);border-radius:999px;padding:12px 18px;background:white;color:var(--green);font-weight:700}.switcher button.active{background:var(--green);color:white}.menu-panel{display:none}.menu-panel.active{display:block}.category{padding:18px 0 24px;border-bottom:1px solid #e9e4d8}.category h3{color:var(--green);font-size:21px;margin:0 0 14px}.off{font-size:12px;vertical-align:middle;background:#f3e7c9;color:#70551e;padding:4px 8px;border-radius:99px;margin-left:7px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.service-item{background:white;border:1px solid #e9e5dc;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #24382e0a}.service-img,.image-placeholder{width:100%;height:190px;object-fit:cover;display:block}.image-placeholder{background:#f2eee5;color:#8a8a7a;display:grid;place-items:center}.service-copy{padding:14px}.service-copy h4{margin:0 0 7px;color:var(--green);font-size:17px}.service-copy p{font-size:14px;color:#59665e;margin:0 0 12px}.prices{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.normal-price,.sale-price{font-size:18px;color:var(--green)}.old-price{text-decoration:line-through;color:#8a8f89}.saving{font-size:12px;color:#725b27;background:#f8f0df;border-radius:7px;padding:4px 7px}.btn{background:var(--green);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.notice{background:#f8f1e3;border-left:4px solid var(--gold);padding:14px;border-radius:8px;margin:16px 0;font-size:14px}.facial-intro{padding:8px 0 14px;color:#59665e}.popup{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;z-index:99;padding:15px}.popup .box{background:white;padding:20px;border-radius:14px;max-width:430px;width:100%;max-height:90vh;overflow:auto}.input{width:100%;padding:11px;border:1px solid #d9dfd9;border-radius:8px;margin:7px 0}footer{text-align:center;padding:24px 16px;background:#f3f1e9;color:#647168;font-size:13px;margin-top:25px}@media(max-width:680px){.service-grid{grid-template-columns:1fr}.service-img,.image-placeholder{height:210px}}
 
-<header>
-  <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;">
-    <div class="header-logo">
-      <!-- keep your original logo filename -->
-      <img src="kglow_logo.jpg.png" alt="Kglow Logo" style="width:100%;height:auto;display:block;border-radius:8px" />
-    </div>
-    <h1>Kglow Skincare and Spa</h1>
-    <p class="lead">Glow. Relax. Renew your skin with the K Glow experience.</p>
-  </div>
-</header>
+.site-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;background:#f4f0e6;position:sticky;top:0;z-index:20}
+.site-nav button,.filter-btn{border:1px solid var(--green);border-radius:999px;padding:10px 16px;background:white;color:var(--green);font-weight:700;cursor:pointer}
+.site-nav button.active,.filter-btn.active{background:var(--green);color:white}
+#shopSection{display:none;padding:22px 0}#shopSection.active{display:block}.shop-heading{text-align:center}.shop-heading h2{color:var(--green)}
+.shop-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:18px 0}.shop-tools input{padding:11px;border:1px solid #d9dfd9;border-radius:9px;min-width:220px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product-card{background:#fff;border:1px solid #e8e4da;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #24382e0a}.product-card img{width:100%;height:210px;object-fit:contain;background:#faf8f2;display:block;padding:8px}.product-copy{padding:13px}.product-copy h4{margin:0 0 8px;color:var(--green);font-size:16px}.product-prices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.product-prices del{color:#8b918b}.product-prices strong{color:var(--green);font-size:18px}.product-saving{font-size:12px;color:#725b27;background:#f8f0df;padding:3px 7px;border-radius:6px;margin:7px 0 10px;display:inline-block}.product-actions{display:flex;gap:8px;flex-wrap:wrap}.product-actions button{flex:1;min-width:100px}.btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+.cart-bar{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--green);color:white;border-radius:999px;padding:13px 18px;box-shadow:0 5px 18px #0003;cursor:pointer;border:0;font-weight:700}.cart-panel{display:none;position:fixed;inset:0;background:#0009;z-index:80;align-items:center;justify-content:center;padding:14px}.cart-panel.open{display:flex}.cart-box{background:white;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:20px}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:10px 0}.qty-controls button{padding:3px 9px;margin:0 3px}.checkout-field{width:100%;padding:11px;border:1px solid #d9dfd9;border-radius:8px;margin:6px 0 12px}.hidden{display:none!important}
+@media(max-width:800px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.product-grid{grid-template-columns:1fr}.product-card img{height:230px}}
 
-<main class="container">
+</style></head><body>
+<header><div class="header-logo"><img src="kglow_logo.jpg.png" alt="KGlow logo"></div><h1>KGlow Skincare and Spa</h1><p class="lead">Glow. Relax. Renew.</p></header><nav class="site-nav"><button class="active" id="spaTab" onclick="switchSiteTab('spa')">Spa Services</button><button id="productsTab" onclick="switchSiteTab('products')">Skincare Products · 30% OFF</button></nav>
+<section id="spaSection"><main class="container"><div class="intro"><h1>Our Spa Services</h1><p>Choose your preferred KGlow experience. The service list and descriptions are the same in both sections.</p></div>
+<div class="switcher"><button class="active" id="normalBtn" onclick="showMenu('normal')">KGlow Spa Experience</button><button id="saleBtn" onclick="showMenu('sale')">30% Clearance Sale</button></div>
+<div id="normalMenu" class="menu-panel active">
+<h2>KGlow Spa Experience</h2><p>Our regular spa menu.</p>
+<section class="category"><h3>Body Massage</h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Swedish-Massage.jpg.jpg" alt="Swedish Massage — 30 / 60 mins"><div class="service-copy"><h4>Swedish Massage — 30 / 60 mins</h4><p>A gentle, full body massage for deep rest. Long, smooth strokes and light to medium pressure to ease tension, calm stress, and leave you feeling soft and rested. Perfect for first time guests or anyone who needs to slow down.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Swedish Massage — 30 / 60 mins')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep-Tissue-Massage.jpg.jpg" alt="Deep Tissue Massage — 30 / 60 mins"><div class="service-copy"><h4>Deep Tissue Massage — 30 / 60 mins</h4><p>A slow, firm massage for stubborn tension and knots. Deep pressure on back, neck, and shoulders to release tightness that has been there a long time. Best for stiff muscles and lower back tension.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Deep Tissue Massage — 30 / 60 mins')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Hot-Stone-Massage.jpg.jpg" alt="Hot Stone Massage — 30 / 60 mins"><div class="service-copy"><h4>Hot Stone Massage — 30 / 60 mins</h4><p>A warm, deeply relaxing massage using smooth heated stones. Gentle warmth softens tight muscles and calms the body, without firm pressure. Perfect if you feel cold, tired, or very stiff.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Hot Stone Massage — 30 / 60 mins')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Body Wash &amp; Steam Therapy</h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Deep-Hydrating-Wash.jpg.jpg" alt="Deep Hydrating Body Wash"><div class="service-copy"><h4>Deep Hydrating Body Wash</h4><p>A warm, relaxing spa ritual for soft, deeply hydrated skin. Your body is cleansed gently with warm water using slow, soothing strokes. The treatment softens dry, rough, and dull skin and leaves you feeling calm, fresh, and renewed. Perfect if your skin feels dry, tight, or tired, or if you want to relax before a massage or facial. Finished with a warm towel wrap and a light moisturising finish to lock in softness.</p><div class="prices"><strong class="normal-price">₦30,000</strong></div><button class="btn" onclick="openPopup('Deep Hydrating Body Wash')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Moroccan Body Polish</h4><p>Our Moroccan Body Polish is a relaxing spa treatment that gently removes dull, rough skin and uneven skin tone through Moroccan ritual bath and steam, leaving your body feeling silky, fresh, and renewed instantly. It is perfect if your skin needs care, feels rough, dull, or uneven.</p><div class="prices"><strong class="normal-price">₦35,000</strong></div><button class="btn" onclick="openPopup('Moroccan Body Polish')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Steam Theraphy Brightening Bath.jpg" alt="Hammam Body Bath and Polish"><div class="service-copy"><h4>Hammam Body Bath and Polish</h4><p>Reveal a brighter, more luminous look. This is our signature ritual for skin that looks dull and tired. In one relaxing session, your skin is left feeling silky smooth, looking refreshed and more even, with a radiant glow. Perfect for dull skin, uneven tone, dark patches, and rough texture. Perfect before a special occasion, a photoshoot, or whenever you want to feel your best.</p><div class="prices"><strong class="normal-price">₦40,000</strong></div><button class="btn" onclick="openPopup('Hammam Body Bath and Polish')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Manicure &amp; Pedicure</h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Classic-Leg-wash.jpg.jpg" alt="Classic Pedicure"><div class="service-copy"><h4>Classic Pedicure</h4><p>Your feet carry you through everything. It is time they are cared for like they matter. Unravel cracked feet and reduce calluses while leaving your feet soft, smooth, fresh and beautifully cared for.</p><div class="prices"><strong class="normal-price">₦7,000</strong></div><button class="btn" onclick="openPopup('Classic Pedicure')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Classic Manicure</h4><p>Soft, smooth, neat hands that look clean, fresh, and beautifully cared for. Nails shaped to perfection, skin soft to touch, and a finish that makes every gesture look elegant. Hands that speak luxury before you do.</p><div class="prices"><strong class="normal-price">₦3,000</strong></div><button class="btn" onclick="openPopup('Classic Manicure')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Mani-Pedi Set</h4><p>Our Mani-Pedi Set is the complete care for your hands and feet in one relaxing session.</p><div class="prices"><strong class="normal-price">₦10,000</strong></div><button class="btn" onclick="openPopup('Mani-Pedi Set')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Jelly Pedicure.jpg.jpg" alt="Petal Jelly Pedicure"><div class="service-copy"><h4>Petal Jelly Pedicure</h4><p>This is luxury in its softest form. Our Petal Jelly Pedicure is a warm, silky soak with soft petals, made to pamper your feet like never before. Your feet come out feeling extra soft, smooth, and deeply relaxed, with a fresh, beautiful glow.</p><div class="prices"><strong class="normal-price">₦10,000</strong></div><button class="btn" onclick="openPopup('Petal Jelly Pedicure')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Magarita-Leg-wash.jpg.jpg" alt="Margarita Feet Wash"><div class="service-copy"><h4>Margarita Feet Wash</h4><p>Made specially for the upper skin of the feet. This is for the part everybody sees. The part that gets dark, dry, and dull from sun, dust, and shoes. Our Margarita Feet Wash leaves the upper skin of your feet looking brighter, smoother, and fresher. Soft to touch, clean, even, and beautifully glowing. Perfect if the top of your feet looks darker than the rest of your skin. Perfect if you want to wear open shoes with confidence.</p><div class="prices"><strong class="normal-price">₦15,000</strong></div><button class="btn" onclick="openPopup('Margarita Feet Wash')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Teeth Whitening &amp; Care</h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Teeth-Whitening-(Per-Session).jpg.jpg" alt="Pearl White — 20 Minutes"><div class="service-copy"><h4>Pearl White — 20 Minutes</h4><p>1–2 shades whiter (results vary per person). Perfect if your teeth look clean, fresh, and naturally bright, but you want to enhance your smile by just a shade or two.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Pearl White — 20 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Diamond-Whitening.jpg.jpg" alt="Ultimate White — 30 Minutes"><div class="service-copy"><h4>Ultimate White — 30 Minutes</h4><p>2–4 shades whiter (results vary by person). Best for light and moderate stains from tea, coffee, and smoking. Heavy or deep stains may need more sessions.</p><div class="prices"><strong class="normal-price">₦30,000</strong></div><button class="btn" onclick="openPopup('Ultimate White — 30 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Platinum-Whitening.jpg.jpg" alt="Diamond White — 40 Minutes"><div class="service-copy"><h4>Diamond White — 40 Minutes</h4><p>5–10 shades whiter (results vary per person). For deep to heavy surface stains from tea, coffee, wine, or smoking, where the stain is on the outside of the tooth.</p><div class="prices"><strong class="normal-price">₦40,000</strong></div><button class="btn" onclick="openPopup('Diamond White — 40 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Essential Teeth Scaling"><div class="service-copy"><h4>Essential Teeth Scaling</h4><p>Removes tartar and plaque from the inside out. Leaves teeth smooth and fresh.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Essential Teeth Scaling')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Classic Scale and Polish"><div class="service-copy"><h4>Classic Scale and Polish</h4><p>Scaling and Polishing Only. For clean, fresh teeth without whitening. Best for light tartar, fresh breath, and a clean feeling. Your teeth will feel smooth and look cleaner and fresher. Light surface stains will look lighter.</p><div class="prices"><strong class="normal-price">₦30,000</strong></div><button class="btn" onclick="openPopup('Classic Scale and Polish')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Signature Clean"><div class="service-copy"><h4>Signature Clean</h4><p>This is a 3-in-1 package that involves teeth whitening, teeth scaling and teeth polishing.</p><div class="prices"><strong class="normal-price">₦60,000</strong></div><button class="btn" onclick="openPopup('Signature Clean')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Facials</h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Classic-facial.jpg.jpg" alt="Classic Facial"><div class="service-copy"><h4>Classic Facial</h4><p>For clean, fresh, healthy skin. Leaves your skin feeling clean, soft, smooth, and refreshed, with a natural glow. Perfect for a regular skin reset. Please note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.</p><div class="prices"><strong class="normal-price">₦12,000</strong></div><button class="btn" onclick="openPopup('Classic Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Led-Therapy-Facial.jpg.jpg" alt="LED Therapy Facial"><div class="service-copy"><h4>LED Therapy Facial</h4><p>A non-invasive facial treatment that uses light technology to improve the appearance of the skin. It is recommended for dull, uneven, congested, and breakout-prone skin, as well as for clients seeking to support overall skin health and radiance.</p><div class="prices"><strong class="normal-price">₦17,000</strong></div><button class="btn" onclick="openPopup('LED Therapy Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Dermaplanning-facials.jpg.jpg" alt="Dermaplaning Facial"><div class="service-copy"><h4>Dermaplaning Facial</h4><p>Gently removes fine vellus hair, commonly known as peach fuzz, and dull surface skin. Leaves skin feeling silky smooth, looking brighter, more even, and refreshed. Please note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Dermaplaning Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Vampire-Infusion-Facial.jpg.jpg" alt="Vampire Infusion Facial"><div class="service-copy"><h4>Vampire Infusion Facial</h4><p>An advanced facial for deeper skin renewal. This facial uses a plasma-based product to help improve the appearance of dull, tired, uneven skin, fine lines and hyperpigmentation. The product is applied to the skin to support a fresher, smoother, more radiant look over time. Please confirm the exact product and procedure with the practitioner before booking.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Vampire Infusion Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Micro-Needing-Facials.jpg.jpg" alt="Microneedling Facial"><div class="service-copy"><h4>Microneedling Facial</h4><p>A clinical skin renewal treatment for visibly smoother, firmer, and more even skin. Ideal for fine lines, acne marks, uneven texture, and dull complexion. This treatment supports natural skin renewal, leaving the skin looking refreshed, refined, and radiant over time. Please note: Not suitable during pregnancy, breastfeeding, active acne, cold sores, or skin infection.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('Microneedling Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="High-Frequency-Facials.jpg.jpg" alt="High Frequency Facial"><div class="service-copy"><h4>High Frequency Facial</h4><p>A professional treatment for acne-prone skin. Helps calm breakouts, reduce redness, dry active pimples, control oil, and support clearer-looking skin over time. Ideal for oily skin, clogged pores, and recurring acne. Please note: Not suitable during pregnancy, or for clients with a pacemaker, metal implants, or epilepsy.</p><div class="prices"><strong class="normal-price">₦20,000</strong></div><button class="btn" onclick="openPopup('High Frequency Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep-Cleansing-Facials.jpg.jpg" alt="Deep Cleansing Facial"><div class="service-copy"><h4>Deep Cleansing Facial</h4><p>A deep clean for clogged, breakout-prone skin. Helps clear inner pimples, blackheads, and whiteheads. Unclogs pores, removes buildup and excess oil, and leaves skin feeling clean, soft, and fresh. Ideal for oily, congested, and breakout-prone skin.</p><div class="prices"><strong class="normal-price">₦25,000</strong></div><button class="btn" onclick="openPopup('Deep Cleansing Facial')">Book Now</button></div></article></div></section>
 
-  <!-- ABOUT (top) -->
-  <section class="section" id="about-top">
-    <h2>About Us</h2>
-    <div class="card">
-      <p>At <strong>K Glow Skincare and Spa</strong>, we specialize in enhancing your natural beauty through professional skincare and relaxation treatments. Our goal is to make every client feel refreshed, confident, and radiant — inside and out.</p>
-    </div>
-  </section>
+</div><div id="saleMenu" class="menu-panel"><h2>30% Clearance Sale</h2><p>Enjoy 30% off the listed spa services. Regular prices are crossed out and your savings are shown.</p>
+<div class="notice"><strong>Teeth whitening — important notice:</strong> Teeth whitening is not suitable for everyone. Please let us know when booking if you are pregnant, have sensitive teeth, gum pain, cavities, or recent dental work. If you have any dental concerns, please check with your dentist first. Some sensitivity after whitening is normal and usually settles quickly.</div>
+<section class="category"><h3>Body Massage <span class="off">30% OFF</span></h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Swedish-Massage.jpg.jpg" alt="Swedish Massage — 30 / 60 mins"><div class="service-copy"><h4>Swedish Massage — 30 / 60 mins</h4><p>A gentle, full body massage for deep rest. Long, smooth strokes and light to medium pressure to ease tension, calm stress, and leave you feeling soft and rested. Perfect for first time guests or anyone who needs to slow down.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Swedish Massage — 30 / 60 mins')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep-Tissue-Massage.jpg.jpg" alt="Deep Tissue Massage — 30 / 60 mins"><div class="service-copy"><h4>Deep Tissue Massage — 30 / 60 mins</h4><p>A slow, firm massage for stubborn tension and knots. Deep pressure on back, neck, and shoulders to release tightness that has been there a long time. Best for stiff muscles and lower back tension.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Deep Tissue Massage — 30 / 60 mins')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Hot-Stone-Massage.jpg.jpg" alt="Hot Stone Massage — 30 / 60 mins"><div class="service-copy"><h4>Hot Stone Massage — 30 / 60 mins</h4><p>A warm, deeply relaxing massage using smooth heated stones. Gentle warmth softens tight muscles and calms the body, without firm pressure. Perfect if you feel cold, tired, or very stiff.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Hot Stone Massage — 30 / 60 mins')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Body Wash &amp; Steam Therapy <span class="off">30% OFF</span></h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Deep-Hydrating-Wash.jpg.jpg" alt="Deep Hydrating Body Wash"><div class="service-copy"><h4>Deep Hydrating Body Wash</h4><p>A warm, relaxing spa ritual for soft, deeply hydrated skin. Your body is cleansed gently with warm water using slow, soothing strokes. The treatment softens dry, rough, and dull skin and leaves you feeling calm, fresh, and renewed. Perfect if your skin feels dry, tight, or tired, or if you want to relax before a massage or facial. Finished with a warm towel wrap and a light moisturising finish to lock in softness.</p><div class="prices"><span class="old-price">₦30,000</span><strong class="sale-price">₦21,000</strong><span class="saving">Save ₦9,000</span></div><button class="btn" onclick="openPopup('Deep Hydrating Body Wash')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Moroccan Body Polish</h4><p>Our Moroccan Body Polish is a relaxing spa treatment that gently removes dull, rough skin and uneven skin tone through Moroccan ritual bath and steam, leaving your body feeling silky, fresh, and renewed instantly. It is perfect if your skin needs care, feels rough, dull, or uneven.</p><div class="prices"><span class="old-price">₦35,000</span><strong class="sale-price">₦24,500</strong><span class="saving">Save ₦10,500</span></div><button class="btn" onclick="openPopup('Moroccan Body Polish')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Steam Theraphy Brightening Bath.jpg" alt="Hammam Body Bath and Polish"><div class="service-copy"><h4>Hammam Body Bath and Polish</h4><p>Reveal a brighter, more luminous look. This is our signature ritual for skin that looks dull and tired. In one relaxing session, your skin is left feeling silky smooth, looking refreshed and more even, with a radiant glow. Perfect for dull skin, uneven tone, dark patches, and rough texture. Perfect before a special occasion, a photoshoot, or whenever you want to feel your best.</p><div class="prices"><span class="old-price">₦40,000</span><strong class="sale-price">₦28,000</strong><span class="saving">Save ₦12,000</span></div><button class="btn" onclick="openPopup('Hammam Body Bath and Polish')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Manicure &amp; Pedicure <span class="off">30% OFF</span></h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Classic-Leg-wash.jpg.jpg" alt="Classic Pedicure"><div class="service-copy"><h4>Classic Pedicure</h4><p>Your feet carry you through everything. It is time they are cared for like they matter. Unravel cracked feet and reduce calluses while leaving your feet soft, smooth, fresh and beautifully cared for.</p><div class="prices"><span class="old-price">₦7,000</span><strong class="sale-price">₦4,900</strong><span class="saving">Save ₦2,100</span></div><button class="btn" onclick="openPopup('Classic Pedicure')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Classic Manicure</h4><p>Soft, smooth, neat hands that look clean, fresh, and beautifully cared for. Nails shaped to perfection, skin soft to touch, and a finish that makes every gesture look elegant. Hands that speak luxury before you do.</p><div class="prices"><span class="old-price">₦3,000</span><strong class="sale-price">₦2,100</strong><span class="saving">Save ₦900</span></div><button class="btn" onclick="openPopup('Classic Manicure')">Book Now</button></div></article><article class="service-item"><div class="image-placeholder" aria-label="Service image to be added">KGlow Spa</div><div class="service-copy"><h4>Mani-Pedi Set</h4><p>Our Mani-Pedi Set is the complete care for your hands and feet in one relaxing session.</p><div class="prices"><span class="old-price">₦10,000</span><strong class="sale-price">₦7,000</strong><span class="saving">Save ₦3,000</span></div><button class="btn" onclick="openPopup('Mani-Pedi Set')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Jelly Pedicure.jpg.jpg" alt="Petal Jelly Pedicure"><div class="service-copy"><h4>Petal Jelly Pedicure</h4><p>This is luxury in its softest form. Our Petal Jelly Pedicure is a warm, silky soak with soft petals, made to pamper your feet like never before. Your feet come out feeling extra soft, smooth, and deeply relaxed, with a fresh, beautiful glow.</p><div class="prices"><span class="old-price">₦10,000</span><strong class="sale-price">₦7,000</strong><span class="saving">Save ₦3,000</span></div><button class="btn" onclick="openPopup('Petal Jelly Pedicure')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Magarita-Leg-wash.jpg.jpg" alt="Margarita Feet Wash"><div class="service-copy"><h4>Margarita Feet Wash</h4><p>Made specially for the upper skin of the feet. This is for the part everybody sees. The part that gets dark, dry, and dull from sun, dust, and shoes. Our Margarita Feet Wash leaves the upper skin of your feet looking brighter, smoother, and fresher. Soft to touch, clean, even, and beautifully glowing. Perfect if the top of your feet looks darker than the rest of your skin. Perfect if you want to wear open shoes with confidence.</p><div class="prices"><span class="old-price">₦15,000</span><strong class="sale-price">₦10,500</strong><span class="saving">Save ₦4,500</span></div><button class="btn" onclick="openPopup('Margarita Feet Wash')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Teeth Whitening &amp; Care <span class="off">30% OFF</span></h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Teeth-Whitening-(Per-Session).jpg.jpg" alt="Pearl White — 20 Minutes"><div class="service-copy"><h4>Pearl White — 20 Minutes</h4><p>1–2 shades whiter (results vary per person). Perfect if your teeth look clean, fresh, and naturally bright, but you want to enhance your smile by just a shade or two.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Pearl White — 20 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Diamond-Whitening.jpg.jpg" alt="Ultimate White — 30 Minutes"><div class="service-copy"><h4>Ultimate White — 30 Minutes</h4><p>2–4 shades whiter (results vary by person). Best for light and moderate stains from tea, coffee, and smoking. Heavy or deep stains may need more sessions.</p><div class="prices"><span class="old-price">₦30,000</span><strong class="sale-price">₦21,000</strong><span class="saving">Save ₦9,000</span></div><button class="btn" onclick="openPopup('Ultimate White — 30 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Platinum-Whitening.jpg.jpg" alt="Diamond White — 40 Minutes"><div class="service-copy"><h4>Diamond White — 40 Minutes</h4><p>5–10 shades whiter (results vary per person). For deep to heavy surface stains from tea, coffee, wine, or smoking, where the stain is on the outside of the tooth.</p><div class="prices"><span class="old-price">₦40,000</span><strong class="sale-price">₦28,000</strong><span class="saving">Save ₦12,000</span></div><button class="btn" onclick="openPopup('Diamond White — 40 Minutes')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Essential Teeth Scaling"><div class="service-copy"><h4>Essential Teeth Scaling</h4><p>Removes tartar and plaque from the inside out. Leaves teeth smooth and fresh.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Essential Teeth Scaling')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Classic Scale and Polish"><div class="service-copy"><h4>Classic Scale and Polish</h4><p>Scaling and Polishing Only. For clean, fresh teeth without whitening. Best for light tartar, fresh breath, and a clean feeling. Your teeth will feel smooth and look cleaner and fresher. Light surface stains will look lighter.</p><div class="prices"><span class="old-price">₦30,000</span><strong class="sale-price">₦21,000</strong><span class="saving">Save ₦9,000</span></div><button class="btn" onclick="openPopup('Classic Scale and Polish')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Signature Clean"><div class="service-copy"><h4>Signature Clean</h4><p>This is a 3-in-1 package that involves teeth whitening, teeth scaling and teeth polishing.</p><div class="prices"><span class="old-price">₦60,000</span><strong class="sale-price">₦42,000</strong><span class="saving">Save ₦18,000</span></div><button class="btn" onclick="openPopup('Signature Clean')">Book Now</button></div></article></div></section>
+<section class="category"><h3>Facials <span class="off">30% OFF</span></h3><div class="service-grid"><article class="service-item"><img class="service-img" src="Classic-facial.jpg.jpg" alt="Classic Facial"><div class="service-copy"><h4>Classic Facial</h4><p>For clean, fresh, healthy skin. Leaves your skin feeling clean, soft, smooth, and refreshed, with a natural glow. Perfect for a regular skin reset. Please note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.</p><div class="prices"><span class="old-price">₦12,000</span><strong class="sale-price">₦8,400</strong><span class="saving">Save ₦3,600</span></div><button class="btn" onclick="openPopup('Classic Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Led-Therapy-Facial.jpg.jpg" alt="LED Therapy Facial"><div class="service-copy"><h4>LED Therapy Facial</h4><p>A non-invasive facial treatment that uses light technology to improve the appearance of the skin. It is recommended for dull, uneven, congested, and breakout-prone skin, as well as for clients seeking to support overall skin health and radiance.</p><div class="prices"><span class="old-price">₦17,000</span><strong class="sale-price">₦11,900</strong><span class="saving">Save ₦5,100</span></div><button class="btn" onclick="openPopup('LED Therapy Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Dermaplanning-facials.jpg.jpg" alt="Dermaplaning Facial"><div class="service-copy"><h4>Dermaplaning Facial</h4><p>Gently removes fine vellus hair, commonly known as peach fuzz, and dull surface skin. Leaves skin feeling silky smooth, looking brighter, more even, and refreshed. Please note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Dermaplaning Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Vampire-Infusion-Facial.jpg.jpg" alt="Vampire Infusion Facial"><div class="service-copy"><h4>Vampire Infusion Facial</h4><p>An advanced facial for deeper skin renewal. This facial uses a plasma-based product to help improve the appearance of dull, tired, uneven skin, fine lines and hyperpigmentation. The product is applied to the skin to support a fresher, smoother, more radiant look over time. Please confirm the exact product and procedure with the practitioner before booking.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Vampire Infusion Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Micro-Needing-Facials.jpg.jpg" alt="Microneedling Facial"><div class="service-copy"><h4>Microneedling Facial</h4><p>A clinical skin renewal treatment for visibly smoother, firmer, and more even skin. Ideal for fine lines, acne marks, uneven texture, and dull complexion. This treatment supports natural skin renewal, leaving the skin looking refreshed, refined, and radiant over time. Please note: Not suitable during pregnancy, breastfeeding, active acne, cold sores, or skin infection.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('Microneedling Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="High-Frequency-Facials.jpg.jpg" alt="High Frequency Facial"><div class="service-copy"><h4>High Frequency Facial</h4><p>A professional treatment for acne-prone skin. Helps calm breakouts, reduce redness, dry active pimples, control oil, and support clearer-looking skin over time. Ideal for oily skin, clogged pores, and recurring acne. Please note: Not suitable during pregnancy, or for clients with a pacemaker, metal implants, or epilepsy.</p><div class="prices"><span class="old-price">₦20,000</span><strong class="sale-price">₦14,000</strong><span class="saving">Save ₦6,000</span></div><button class="btn" onclick="openPopup('High Frequency Facial')">Book Now</button></div></article><article class="service-item"><img class="service-img" src="Deep-Cleansing-Facials.jpg.jpg" alt="Deep Cleansing Facial"><div class="service-copy"><h4>Deep Cleansing Facial</h4><p>A deep clean for clogged, breakout-prone skin. Helps clear inner pimples, blackheads, and whiteheads. Unclogs pores, removes buildup and excess oil, and leaves skin feeling clean, soft, and fresh. Ideal for oily, congested, and breakout-prone skin.</p><div class="prices"><span class="old-price">₦25,000</span><strong class="sale-price">₦17,500</strong><span class="saving">Save ₦7,500</span></div><button class="btn" onclick="openPopup('Deep Cleansing Facial')">Book Now</button></div></article></div></section>
 
-  <!-- SERVICES -->
-  <section class="section" id="services">
-    <h2>Our Services</h2>
-
-    <!-- BODY MASSAGE -->
-    <div class="card">
-      <h3>💆‍♀️ Body Massage</h3>
-      <div class="service-grid">
-        <div>
-          <img class="service-img" src="Swedish-Massage.jpg.jpg" alt="Swedish Massage">
-          <p><strong>Swedish Massage</strong><br><span class="small">Relax and relieve stress and muscle tension.</span></p>
-          <div class="book-row"><strong class="price">20,000</strong><button class="btn" onclick="openPopup('Swedish Massage')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Deep-Tissue-Massage.jpg.jpg" alt="Deep Tissue Massage">
-          <p><strong>Deep Tissue Massage</strong><br><span class="small">Relieve pain from the upper back, neck, and lower back.</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Deep Tissue Massage')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Hot-Stone-Massage.jpg.jpg" alt="Hot Stone Massage">
-          <p><strong>Hot Stone Massage</strong><br><span class="small">Uses heated stones to reduce stress and promote sleep.</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Hot Stone Massage')">Book Now</button></div>
-        </div>
-
-        <!-- add any extra massage items here -->
-
-      </div>
-    </div>
-
-    <!-- BODY WASH & STEAM THERAPY -->
-    <div class="card">
-      <h3>🧴 Body Wash & Steam Therapy</h3>
-      <div class="service-grid">
-        <div>
-          <img class="service-img" src="Deep-Hydrating-Wash.jpg.jpg" alt="Deep Hydrating Wash">
-          <p><strong>Deep Hydrating Wash</strong><br><span class="small">Majority target dull and dry skin — body treatment.</span></p>
-          <div class="book-row"><strong class="price">₦37,000</strong><button class="btn" onclick="openPopup('Deep Hydrating Wash')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Ultra-LightenWash.jpg.jpg" alt="Ultra Lighten Wash">
-          <p><strong>Ultra Lighten Wash</strong><br><span class="small">Body polish to remove dead skin cells and improve texture.</span></p>
-          <div class="book-row"><strong class="price">₦42,000</strong><button class="btn" onclick="openPopup('Ultra Lighten Wash')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Steam Theraphy Brightening Bath.jpg" alt="Steam Therapy Brightening Bath">
-          <p><strong>Steam Therapy Brightening Bath</strong><br><span class="small">Detoxifies, brightens and improves complexion.</span></p>
-          <div class="book-row"><strong class="price">₦47,000</strong><button class="btn" onclick="openPopup('Steam Therapy Brightening Bath')">Book Now</button></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MANICURE & PEDICURE -->
-    <div class="card">
-      <h3>💅 Manicure & Pedicure</h3>
-      <div class="service-grid">
-        <div>
-          <img class="service-img" src="Classic-Leg-wash.jpg.jpg" alt="Classic Leg Wash">
-          <p><strong>Classic Leg Wash</strong><br><span class="small">Unravel cracked feet and reduce calluses.</span></p>
-          <div class="book-row"><strong class="price">₦7,000</strong><button class="btn" onclick="openPopup('Classic Leg Wash')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Jelly Pedicure.jpg.jpg" alt="Jelly Pedicure">
-          <p><strong>Jelly Pedicure</strong><br><span class="small">Hydrating pedicure for dry or hard feet.</span></p>
-          <div class="book-row"><strong class="price">₦10,000</strong><button class="btn" onclick="openPopup('Jelly Pedicure')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Magarita-Leg-wash.jpg.jpg" alt="Margarita Leg Wash">
-          <p><strong>Margarita Leg Wash</strong><br><span class="small">Helps dissolve pollutants causing darker feet and hands.</span></p>
-          <div class="book-row"><strong class="price">₦15,000</strong><button class="btn" onclick="openPopup('Margarita Leg Wash')">Book Now</button></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TEETH WHITENING -->
-    <div class="card">
-      <h3>😁 Teeth Whitening & Care</h3>
-      <div class="service-grid">
-        <div>
-          <img class="service-img" src="Teeth-Whitening-(Per-Session).jpg.jpg" alt="Teeth Whitening">
-          <p><strong>Teeth Whitening (Per Session)</strong><br><span class="small">1–2 shades lighter (20 min)</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Teeth Whitening (Per Session)')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Diamond-Whitening.jpg.jpg" alt="Diamond Whitening">
-          <p><strong>Diamond Whitening(2 session)</strong><br><span class="small">8–10 shades whiter — 60 minutes.</span></p>
-          <div class="book-row"><strong class="price">₦40,000</strong><button class="btn" onclick="openPopup('Diamond Whitening')">Book Now</button></div>
-        </div>
-
-      <div>
-          <img class="service-img" src="Platinum-Whitening.jpg.jpg" alt="Platinum Whitening">
-          <p><strong>Platinum Whitening(3 session)</strong><br><span class="small">10–20 shades whiter — 90 minutes.</span></p>
-          <div class="book-row"><strong class="price">₦60,000</strong><button class="btn" onclick="openPopup('Platinum Whitening')">Book Now</button></div>
-        </div>
-      </div>
-    </div>
-
-        <div>
-          <img class="service-img" src="Deep Teeth Cleaning.jpg" alt="Deep Teeth Cleaning">
-          <p><strong>Deep Teeth Cleaning</strong><br><span class="small">Calculus removal — 90 minutes.</span></p>
-          <div class="book-row"><strong class="price">₦60,000</strong><button class="btn" onclick="openPopup('Deep Teeth Cleaning')">Book Now</button></div>
-        </div>
-
-
-    <!-- FACIALS -->
-    <div class="card">
-      <h3>💆‍♀️ Facials</h3>
-      <div class="service-grid">
-        <div>
-          <img class="service-img" src="Classic-facial.jpg.jpg" alt="Classic Facial">
-          <p><strong>Classic Facial</strong><br><span class="small">Excellent for beginners.</span></p>
-          <div class="book-row"><strong class="price">₦12,000</strong><button class="btn" onclick="openPopup('Classic Facial')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Led-Therapy-Facial.jpg.jpg" alt="LED Therapy Facial">
-          <p><strong>LED Therapy Facial</strong><br><span class="small">Addresses dryness & dullness.</span></p>
-          <div class="book-row"><strong class="price">₦17,000</strong><button class="btn" onclick="openPopup('LED Therapy Facial')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Dermaplanning-facials.jpg.jpg" alt="Dermaplaning Facial">
-          <p><strong>Dermaplaning Facial</strong><br><span class="small">Removes unwanted facial hair & smooths skin.</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Dermaplaning Facial')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Vampire-Infusion-Facial.jpg.jpg" alt="Vampire Infusion Facial">
-          <p><strong>Vampire Infusion Facial</strong><br><span class="small">Improves skin elasticity, texture, and brightness..</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Vampire Infusion Facial')">Book Now</button></div>
-        </div>
-
-        <div>
-          <img class="service-img" src="Micro-Needing-Facials.jpg.jpg" alt="Micro Needling Facial">
-          <p><strong>Micro Needling Facial</strong><br><span class="small">Treats uneven skin tone & texture.</span></p>
-          <div class="book-row"><strong class="price">₦20,000</strong><button class="btn" onclick="openPopup('Micro Needling Facial')">Book Now</button></div>
-        </div>
-
-        <div>
-         <img class="service-img" src="High-Frequency-Facials.jpg.jpg" alt="High Frequency Facials">
-  <p><strong>High Frequency Facials</strong><br>
-  <span class="small">The Best Go to for Stubborn & Reoccuring acne Breakouts, Improve Hair Regrowth (Beards or Head), enlarged pores, under eye circles, and reduces the appearance of black spots and redness.</span></p>
-  <div class="book-row">
-    <strong class="price">₦20,000</strong>
-    <button class="btn" onclick="openPopup('High Frequency Facials')">Book Now</button>
-  </div>
-</div>
-    </div>
-<div>
-  <img class="service-img" src="Deep-Cleansing-Facials.jpg.jpg" alt="Deep Cleansing Facial">
-          <p><strong>Deep Cleansing Facial</strong><br><span class="small">For clogged pores, blackheads & dull skin.</span></p>
-          <div class="book-row"><strong class="price">₦25,000</strong><button class="btn" onclick="openPopup('Deep Cleansing Facial')">Book Now</button></div>
-        </div>
-      </div>
-</div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <h2>Contact & Hours</h2>
-    <div class="card">
-      <p class="small">📞 08107380633 | ✉️ ajibolaolajumoke14@gmail.com</p>
-      <p class="small">📍 Taiwo Isale, beside Folix Print, opposite CAC Church, Ilorin, Kwara State</p>
-      <p class="small">Hours: Mon–Sat 9:00 AM – 6:00 PM (Closed Sundays)</p>
-    </div>
-  </section>
-
-  
-
-
-  <section style="padding:18px 0;text-align:center">
-    <p class="small">© 2025 K Glow Skincare and Spa</p>
-  </section>
-
-</main>
-
-<!-- PAYMENT POPUP -->
-<div class="popup" id="paymentPopup" role="dialog" aria-hidden="true">
-  <div class="box" role="document">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <div style="display:flex;align-items:center;gap:12px">
-        <img src="kglow_logo.jpg.png" alt="logo" style="width:100px;height:auto;border-radius:8px;margin-bottom:8px" />
-        <div>
-          <strong style="color:var(--dark)">Payment Instructions</strong>
-        </div>
-      </div>
-      <div>
-        <button onclick="closePopup()" style="background:transparent;border:none;font-size:22px;color:#666;cursor:pointer">&times;</button>
-      </div>
-    </div>
-
-    <p class="small">Make payment to the account below, then forward your payment receipt/screenshot and the service name to WhatsApp to confirm your booking date.</p>
-
-    <p style="margin-top:8px"><strong>Bank:</strong> Access Bank<br>
-    <strong>Account Name:</strong> AJIBOLA Kafayat OLAJUMOKE<br>
-    <strong>Account Number:</strong> 1224510234</p>
-
-    <input class="input" id="payerName" placeholder="Your full name (for booking)" />
-    <input class="input" id="payerService" placeholder="Service you paid for (auto-filled)" />
-
-    <div style="text-align:center;margin-top:12px">
-      <button id="confirmBtn" class="btn" onclick="confirmPayment()">I’ve Made Payment — Send Receipt</button>
-    </div>
-
-    <p class="note">Please ensure your receipt is clear. All payments are non-refundable. Reschedule with at least 24 hours' notice.</p>
-  </div>
-</div>
-
-<footer>
-  <p style="margin:6px 0">Contact us: 08107380633 | Instagram: k_glowskincare_spa</p>
-</footer>
-
+</div><section class="category"><h3>Contact KGlow</h3><p>08107380633 · ajibolaolajumoke14@gmail.com</p><p>Taiwo Isale, beside Folix Print, opposite CAC Church, Ilorin, Kwara State</p></section></main></section>
+<section id="shopSection"><div class="container"><div class="shop-heading"><h2>Shop KGlow Skincare</h2><p>Explore our skincare collection. Every listed product is 30% off during the clearance sale.</p></div><div class="shop-tools"><input id="productSearch" placeholder="Search products" oninput="renderProducts()"><div id="categoryFilters"></div></div><div id="productGrid" class="product-grid"></div></div></section>
+<button class="cart-bar" id="cartBar" onclick="openCart()">Cart · <span id="cartCount">0</span></button>
+<div class="cart-panel" id="cartPanel"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your Cart</h2><button class="btn secondary" onclick="closeCart()">Close</button></div><div id="cartItems"></div><p><strong>Total: <span id="cartTotal">₦0</span></strong></p><button class="btn" onclick="showCheckout()">Continue to Checkout</button><div id="checkoutArea" class="hidden"><hr><h3>Payment & Delivery</h3><p><strong>Bank:</strong> Access Bank<br><strong>Account Name:</strong> AJIBOLA Kafayat OLAJUMOKE<br><strong>Account Number:</strong> 1224510234</p><p>Transfer the total above, then complete the details below. You will attach your payment receipt directly in WhatsApp.</p><label for="customerPhone">Calling phone number</label><input id="customerPhone" class="checkout-field" type="tel" placeholder="Phone number for order / driver"><label for="fulfilment">Pickup or delivery</label><select id="fulfilment" class="checkout-field" onchange="toggleDelivery()"><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select><div id="deliveryFields" class="hidden"><label for="deliveryAddress">Delivery location and full address</label><textarea id="deliveryAddress" class="checkout-field" rows="3" placeholder="Enter area, street, house number and a clear landmark"></textarea></div><button class="btn" onclick="sendOrderToWhatsApp()">I've Sent Money — Continue to WhatsApp</button></div></div></div>
+<div class="popup" id="paymentPopup" role="dialog" aria-modal="true"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Booking Payment Instructions</strong><button onclick="closePopup()" aria-label="Close" style="border:0;background:none;font-size:25px">×</button></div><p>Make payment to the account below, then send your payment receipt and service name to WhatsApp to confirm your booking date.</p><p><strong>Bank:</strong> Access Bank<br><strong>Account Name:</strong> AJIBOLA Kafayat OLAJUMOKE<br><strong>Account Number:</strong> 1224510234</p><input class="input" id="payerName" placeholder="Your name"><input class="input" id="payerService" placeholder="Selected service"><button class="btn" onclick="confirmPayment()">I've Made Payment — Continue to WhatsApp</button><p style="font-size:12px;color:#68766e">Please attach your payment receipt in WhatsApp.</p></div></div>
+<footer>© 2026 KGlow Skincare and Spa · Instagram: k_glowskincare_spa</footer>
 <script>
-  let currentService = '';
-
-  function openPopup(service) {
-    currentService = service || '';
-    document.getElementById('paymentPopup').style.display = 'flex';
-    // autofill service field
-    const svcField = document.getElementById('payerService');
-    if(svcField) svcField.value = currentService;
-    // clear name field
-    const nameField = document.getElementById('payerName');
-    if(nameField) nameField.value = '';
-    // set focus to name for quick entry on mobile
-    if(nameField) setTimeout(()=>nameField.focus(), 200);
-  }
-
-  function closePopup() {
-    document.getElementById('paymentPopup').style.display = 'none';
-  }
-
-  function confirmPayment() {
-    const name = document.getElementById('payerName').value.trim() || '[Your Name]';
-    const service = (document.getElementById('payerService').value.trim() || currentService || '[Service]');
-    // message to WhatsApp
-    const message = `Hello Kglow Skincare & Spa 🌿, my name is ${name}. I just made payment for ${service}. Here's my payment receipt. Kindly confirm my booking date.`;
-    const waUrl = 'https://wa.me/2348107380633?text=' + encodeURIComponent(message);
-    // open WhatsApp in new tab
-    window.open(waUrl, '_blank');
-  }
-
-  // close popup on ESC
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closePopup();
-  });
-</script>
-
-</body>
-</html>
+let currentService='';function showMenu(which){document.getElementById('normalMenu').classList.toggle('active',which==='normal');document.getElementById('saleMenu').classList.toggle('active',which==='sale');document.getElementById('normalBtn').classList.toggle('active',which==='normal');document.getElementById('saleBtn').classList.toggle('active',which==='sale');window.scrollTo({top:0,behavior:'smooth'});}
+function switchSiteTab(tab){let spa=tab==='spa';document.getElementById('spaSection').style.display=spa?'block':'none';document.getElementById('shopSection').classList.toggle('active',!spa);document.getElementById('spaTab').classList.toggle('active',spa);document.getElementById('productsTab').classList.toggle('active',!spa);window.scrollTo({top:0,behavior:'smooth'});}
+function openPopup(service){currentService=service;document.getElementById('payerService').value=service;document.getElementById('payerName').value='';document.getElementById('paymentPopup').style.display='flex';}function closePopup(){document.getElementById('paymentPopup').style.display='none';}function confirmPayment(){const name=document.getElementById('payerName').value.trim();if(!name){alert('Please enter your name for the booking.');return;}const msg=`Hello KGlow Skincare & Spa, my name is ${name}. I have made payment for ${currentService}. I will attach my payment receipt here. Kindly help me confirm my booking date.`;window.open('https://wa.me/2348107380633?text='+encodeURIComponent(msg),'_blank');}
+const products=[
+['3D Whitening Face Cream','Face Creams',7000,'3d whitening face cream .PNG'],['Treatment Face Cream','Face Creams',6000,'Treatment face cream .PNG'],['Ultra Lighten Face Cream','Face Creams',6000,'Lightening face cream .PNG'],
+['3D Whitening Body Lotion Big','Body Lotions',17000,'3d whitening body lotion (big size).PNG'],['3D Body Lotion Small','Body Lotions',8500,'3d body lotion (small size).PNG'],['Snow Whitening Body Lotion','Body Lotions',10000,'Snow whitening body lotion .PNG'],['Ultra Lightening Body Lotion','Body Lotions',10000,'Ultra Lightening body lotion .PNG'],
+['Caramel Body Butter','Body Butters',10000,'Caramel body butter .PNG'],['Exfoliating Lotion','Skin Renewing',15000,'Exfoliating lotion .PNG'],
+['Treatment Face Soap','Face Soaps',3500,'Treatment face soap .PNG'],['Lightening Face Soap','Face Soaps',4000,'Lightening face soap .PNG'],['Long Acne Face Soap','Face Soaps',4000,'Long acne face soap.PNG'],
+['3D Face Wash','Face Washes',6000,'3d face wash .PNG'],['Gold Face Wash Small','Face Washes',5000,'Gold Face wash (small size).PNG'],['Gold Face Wash Big','Face Washes',10000,'Gold face wash (big size).PNG'],
+['Turmeric Bar Soap','Body Soaps',5000,'Tumeric bar soap .PNG'],['Lightening Herbal Black Soap','Body Soaps',7000,'Lightening herbal black soap .PNG'],['3D Malato Whitening Soap','Body Soaps',6000,'3d Malato whitening  soap .PNG'],
+['Shower Gel Big','Shower Gels',10000,'Shower gel big size .PNG'],['Shower Gel Small','Shower Gels',5000,'Shower gel (small).PNG'],
+['Exfoliating Face & Body Scrub Small','Face & Body Scrubs',4000,'Exfoliating face&body scrub (small size) .PNG'],['Exfoliating Body & Face Scrub Big','Face & Body Scrubs',6000,'Exfoliating body & face scrub (big size).PNG'],
+['Glow Body Oil Small','Body Oils',3500,'Glow body oil (small size).PNG'],['Glow Body Oil Big','Body Oils',7000,'Glow body  oil 100ml (big size).PNG'],['Vitamin C Oil','Body Oils',5000,'Vitamin c oil .PNG'],['Lightening Glow Oil','Body Oils',10000,'KGlow-Lightening-Glow-Oil.jpeg'],
+['Barrier Repair Moisturizer','Face Moisturisers',10000,'Barrier repair Moisturizer .PNG'],['Face Gel','Face Gels',5000,'Face gel .PNG'],
+['Rose Essence Toner Small','Toners & Cleansers',7000,'Rose essence toner (small size).PNG'],['Rose Essence Toner Big','Toners & Cleansers',14000,'Rose essence toner 100ml (big size).PNG'],['Herbal Cleansing Toner Small','Toners & Cleansers',5000,'Herbal cleansing toner (small size).PNG'],['Herbal Cleansing Toner Big','Toners & Cleansers',10000,'Herbal cleansing toner (big size).PNG'],
+['Allure Mud Mask','Face Masks',6000,'Allure mud mask .PNG'],['Acne Mud Mask','Face Masks',6000,'Acne mud mask .PNG'],['Detox Clay Mask','Face Masks',5000,'Detox Clay Mask.PNG'],
+['Pink Lip Balm','Lip Care',3000,'Pink lip balm .PNG'],['Pink Lip Scrub','Lip Care',2000,'Pink lip scrub .PNG'],
+['Peeling Quality Solution','Dark Knuckles',7000,'peeling Quality solution .PNG'],['Knuckles Fade Off Cleanser','Dark Knuckles',7000,'Knuckles fade off cleanser .PNG'],['Stretch Mark Cream','Stretch Mark Care',7000,'Stretch mark cream .PNG']
+];
+let activeCategory='All',cart=[];const money=n=>'₦'+n.toLocaleString('en-NG');const categories=['All',...new Set(products.map(p=>p[1]))];
+function initShop(){document.getElementById('categoryFilters').innerHTML=categories.map(c=>`<button class="filter-btn ${c==='All'?'active':''}" onclick="setCategory(${JSON.stringify(c)})">${c}</button>`).join('');renderProducts();}
+function setCategory(c){activeCategory=c;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.textContent===c));renderProducts();}
+function renderProducts(){let q=(document.getElementById('productSearch')?.value||'').toLowerCase();let list=products.filter(p=>(activeCategory==='All'||p[1]===activeCategory)&&p[0].toLowerCase().includes(q));document.getElementById('productGrid').innerHTML=list.map(p=>{let sale=Math.round(p[2]*.7);let img='products/'+encodeURIComponent(p[3]).replace(/%2F/g,'/');return `<article class="product-card"><img src="${img}" alt="${p[0]}" loading="lazy"><div class="product-copy"><h4>${p[0]}</h4><small>${p[1]}</small><div class="product-prices"><del>${money(p[2])}</del><strong>${money(sale)}</strong></div><span class="product-saving">You save ${money(p[2]-sale)}</span><div class="product-actions"><button class="btn" onclick="addToCart(${products.indexOf(p)})">Add to Cart</button><button class="btn secondary" onclick="buyNow(${products.indexOf(p)})">Buy Now</button></div></div></article>`}).join('')||'<p>No matching products found.</p>';}
+function addToCart(i){let p=products[i],item=cart.find(x=>x.i===i);if(item)item.qty++;else cart.push({i,qty:1});updateCart();alert(p[0]+' added to your cart.');}
+function buyNow(i){cart=[{i,qty:1}];updateCart();openCart();showCheckout();}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);let total=cart.reduce((s,x)=>s+Math.round(products[x.i][2]*.7)*x.qty,0);document.getElementById('cartTotal').textContent=money(total);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products[x.i];return `<div class="cart-row"><div><strong>${p[0]}</strong><br>${money(Math.round(p[2]*.7))} each</div><div class="qty-controls"><button onclick="changeQty(${x.i},-1)">−</button>${x.qty}<button onclick="changeQty(${x.i},1)">+</button></div></div>`}).join(''):'<p>Your cart is empty.</p>';}
+function changeQty(i,d){let x=cart.find(x=>x.i===i);if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.i!==i);updateCart();}
+function openCart(){document.getElementById('cartPanel').classList.add('open');updateCart();}function closeCart(){document.getElementById('cartPanel').classList.remove('open');}function showCheckout(){if(!cart.length){alert('Your cart is empty.');return;}document.getElementById('checkoutArea').classList.remove('hidden');}function toggleDelivery(){document.getElementById('deliveryFields').classList.toggle('hidden',document.getElementById('fulfilment').value!=='Delivery');}
+function sendOrderToWhatsApp(){if(!cart.length)return;let phone=document.getElementById('customerPhone').value.trim();let method=document.getElementById('fulfilment').value;let address=document.getElementById('deliveryAddress').value.trim();if(!phone){alert('Please enter a calling phone number.');return;}if(method==='Delivery'&&!address){alert('Please enter your delivery location and a clear landmark.');return;}let lines=cart.map(x=>{let p=products[x.i];return `${p[0]} x${x.qty} — ${money(Math.round(p[2]*.7)*x.qty)}`}).join('\n');let total=cart.reduce((s,x)=>s+Math.round(products[x.i][2]*.7)*x.qty,0);let msg=`Hello KGlow Skincare and Spa. I have made payment for this order.\n${lines}\nTotal: ${money(total)}\nCalling phone: ${phone}\n${method}${method==='Delivery'?' address: '+address:''}\nI will attach my payment receipt here. Please confirm my order.`;window.open('https://wa.me/2348107380633?text='+encodeURIComponent(msg),'_blank');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePopup();closeCart();}});initShop();
+</script></body></html>
