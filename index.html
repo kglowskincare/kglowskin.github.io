@@ -76,11 +76,101 @@
 
 <div class="cart-float"><button class="btn" onclick="openCart()">View Cart <span class="cart-count" id="cartCountFloat">0</span></button></div>
 
-<div class="overlay" id="cartOverlay"><div class="modal"><button class="close" onclick="closeModal('cartOverlay')">×</button><h2>Your cart</h2><div id="cartContents"></div><div class="cart-row"><strong>Total</strong><strong id="cartTotal">₦0</strong></div><button class="btn" style="width:100%;margin-top:16px" onclick="openCheckout()">Continue to checkout</button><p class="muted">Spa bookings are made separately and do not go into the product cart.</p></div></div>
+<div class="overlay" id="cartOverlay">
 
-<div class="overlay" id="checkoutOverlay"><div class="modal"><button class="close" onclick="closeModal('checkoutOverlay')">×</button><h2>Checkout</h2><div id="checkoutSummary"></div><div class="account"><strong>Payment details</strong><br>Bank: Access Bank<br>Account name: AJIBOLA Kafayat OLAJUMOKE<br>Account number: 1224510234</div><label for="deliveryType">Order method</label><select id="deliveryType" onchange="toggleDeliveryFields()"><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select><div id="deliveryFields" class="hidden"><label for="customerName">Customer name</label><input id="customerName" autocomplete="name" placeholder="Name for delivery"><label for="customerPhone">Phone number</label><input id="customerPhone" type="tel" placeholder="Phone number"><label for="customerAddress">Delivery location</label><input id="customerAddress" placeholder="Enter your delivery address"></div><p class="notice">After WhatsApp opens, attach your payment receipt in the chat before sending your order. A website hosted only on GitHub Pages cannot automatically attach a receipt file to a WhatsApp message.</p><button class="btn" style="width:100%;margin-top:15px" onclick="sendProductOrder()">Continue to WhatsApp</button></div></div>
+  <div class="modal">
 
-<div class="overlay" id="bookingOverlay"><div class="modal"><button class="close" onclick="closeModal('bookingOverlay')">×</button><h2>Book a spa treatment</h2><div id="bookingService" class="account"></div><label for="bookingPhone">Your phone number</label><input id="bookingPhone" type="tel" placeholder="Enter your phone number"><p class="muted">We'll open WhatsApp with your selected service and booking details. Please attach your payment receipt in the WhatsApp chat.</p><div class="account"><strong>Payment details</strong><br>Access Bank<br>AJIBOLA Kafayat OLAJUMOKE<br>1224510234</div><button class="btn" style="width:100%" onclick="sendBooking()">Continue to WhatsApp</button></div></div>
+    <button class="close" onclick="closeModal('cartOverlay')">×</button>
+
+    <h2>Your cart</h2>
+
+    <div id="cartContents"></div>
+
+    <div class="cart-row">
+
+      <strong>Total</strong>
+
+      <strong id="cartTotal">₦0</strong>
+
+    </div>
+
+    <button class="btn" style="width:100%;margin-top:16px" onclick="openCheckout()">Continue to checkout</button>
+
+  </div>
+
+</div>
+
+<div class="overlay" id="checkoutOverlay">
+
+  <div class="modal">
+
+    <button class="close" onclick="closeModal('checkoutOverlay')">×</button>
+
+    <h2>Checkout</h2>
+
+    <div id="checkoutSummary"></div>
+
+    <div class="account">
+
+      <strong>Payment details</strong><br>
+
+      Bank: Access Bank<br>
+
+      Account name: AJIBOLA Kafayat OLAJUMOKE<br>
+
+      Account number: 1224510234
+
+    </div>
+
+    <div id="appointmentFields" class="hidden">
+
+      <label for="appointmentDate">Spa appointment date</label>
+
+      <input id="appointmentDate" type="date">
+
+    </div>
+
+    <div id="deliveryChoice" class="hidden">
+
+      <label for="deliveryType">Order method</label>
+
+      <select id="deliveryType" onchange="toggleDeliveryFields()">
+
+        <option value="Pickup">Pickup</option>
+
+        <option value="Delivery">Delivery</option>
+
+      </select>
+
+      <div id="deliveryFields" class="hidden">
+
+        <label for="customerName">Customer name</label>
+
+        <input id="customerName" autocomplete="name" placeholder="Name for delivery">
+
+        <label for="customerPhone">Phone number</label>
+
+        <input id="customerPhone" type="tel" placeholder="Phone number">
+
+        <label for="customerAddress">Delivery location</label>
+
+        <input id="customerAddress" placeholder="Enter your delivery address">
+
+      </div>
+
+    </div>
+
+    <p class="notice">
+
+      After WhatsApp opens, attach your payment receipt in the chat before sending your order. The website cannot automatically attach a receipt to WhatsApp.
+
+    </p>
+
+    <button class="btn" style="width:100%;margin-top:15px" onclick="sendProductOrder()">Continue to WhatsApp</button>
+
+  </div>
+
+</div><div class="overlay" id="bookingOverlay"><div class="modal"><button class="close" onclick="closeModal('bookingOverlay')">×</button><h2>Book a spa treatment</h2><div id="bookingService" class="account"></div><label for="bookingPhone">Your phone number</label><input id="bookingPhone" type="tel" placeholder="Enter your phone number"><p class="muted">We'll open WhatsApp with your selected service and booking details. Please attach your payment receipt in the WhatsApp chat.</p><div class="account"><strong>Payment details</strong><br>Access Bank<br>AJIBOLA Kafayat OLAJUMOKE<br>1224510234</div><button class="btn" style="width:100%" onclick="sendBooking()">Continue to WhatsApp</button></div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -473,6 +563,21 @@ function handleSpaAction(name,price,original){
 }
 
 
+
+
+function addSpaToCart(name,price,original){
+  let found=cart.find(x=>x.name===name&&x.type==='spa');
+
+  if(found){
+    found.qty++;
+  }else{
+    cart.push({name,price,original,qty:1,type:'spa'});
+  }
+
+  updateCart();
+  toast(name+' added to cart');
+}
+
 function addToCart(name,price,original){
   let found=cart.find(x=>x.name===name&&x.type==='product');
 
@@ -489,7 +594,7 @@ function addToCart(name,price,original){
 function updateCart(){
   let count=cart.reduce((a,b)=>a+b.qty,0);
   document.getElementById('cartCount').textContent=count;
-  document.getElementById('cartCountFloat').textContent=count;
+
 }
 
 function openCart(){
