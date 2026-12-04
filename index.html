@@ -132,33 +132,46 @@
 
     <div id="deliveryChoice" class="hidden">
 
-      <label for="deliveryType">Order method</label>
+  <label for="deliveryType">Order method</label>
 
-      <select id="deliveryType" onchange="toggleDeliveryFields()">
+  <select id="deliveryType" onchange="toggleDeliveryFields()">
 
-        <option value="Pickup">Pickup</option>
+    <option value="Pickup">Pickup</option>
 
-        <option value="Delivery">Delivery</option>
+    <option value="Delivery">Delivery</option>
 
-      </select>
+  </select>
 
-      <div id="deliveryFields" class="hidden">
+  <div id="deliveryFields" class="hidden">
 
-        <label for="customerName">Customer name</label>
+    <label for="customerName">Customer's Name</label>
 
-        <input id="customerName" autocomplete="name" placeholder="Name for delivery">
+    <input id="customerName" autocomplete="name" placeholder="Enter your name">
 
-        <label for="customerPhone">Phone number</label>
+    <label for="customerPhone">Contact phone number (to be written on the package)</label>
 
-        <input id="customerPhone" type="tel" placeholder="Phone number">
+    <input id="customerPhone" type="tel" placeholder="Enter your phone number">
 
-        <label for="customerAddress">Delivery location</label>
+    <label for="customerAddress">Delivery Address</label>
 
-        <input id="customerAddress" placeholder="Enter your delivery address">
+    <input id="customerAddress" placeholder="Enter your delivery address">
 
-      </div>
+  </div>
 
-    </div>
+  <div id="pickupFields" class="hidden">
+
+    <label for="pickupName">Name for Package Label</label>
+
+    <input id="pickupName" placeholder="Enter the name for the package">
+
+    <label for="pickupDate">Preferred Pickup Date</label>
+
+    <input id="pickupDate" type="date">
+
+  </div>
+
+</div>
+  
 
     <p class="notice">
 
@@ -166,7 +179,7 @@
 
     </p>
 
-    <button class="btn" style="width:100%;margin-top:15px" onclick="sendProductOrder()">Continue to WhatsApp</button>
+    <button class="btn" style="width:100%;margin-top:15px" onclick="sendProductOrder()">I've Made Payment</button>
 
   </div>
 
@@ -729,6 +742,7 @@ function closeModal(id){
   document.getElementById(id).classList.remove('show');
 }
 
+
 function openCheckout(){
   if(!cart.length){
     toast('Your cart is empty');
@@ -743,6 +757,10 @@ function openCheckout(){
   document.getElementById('appointmentFields').classList.toggle('hidden',!hasSpa);
   document.getElementById('deliveryChoice').classList.toggle('hidden',!hasProducts);
 
+  if(hasProducts){
+    toggleDeliveryFields();
+  }
+
   document.getElementById('checkoutSummary').innerHTML=
     cart.map(x=>`
       <div class="cart-row">
@@ -755,10 +773,18 @@ function openCheckout(){
   document.getElementById('checkoutOverlay').classList.add('show');
 }
 
+
 function toggleDeliveryFields(){
   let choice=document.getElementById('deliveryType').value;
-  document.getElementById('deliveryFields').classList.toggle('hidden',choice!=='Delivery');
+
+  document.getElementById('deliveryFields')
+    .classList.toggle('hidden',choice!=='Delivery');
+
+  document.getElementById('pickupFields')
+    .classList.toggle('hidden',choice!=='Pickup');
 }
+
+
 
 function sendProductOrder(){
   if(!cart.length)return;
@@ -779,7 +805,7 @@ function sendProductOrder(){
     appointment='\nAppointment date: '+date;
   }
 
-  let delivery='';
+  let collection='';
 
   if(hasProducts){
     let method=document.getElementById('deliveryType').value;
@@ -790,13 +816,27 @@ function sendProductOrder(){
       let a=document.getElementById('customerAddress').value.trim();
 
       if(!n||!p||!a){
-        toast('Please complete your delivery details');
+        toast('Please complete all delivery details');
         return;
       }
 
-      delivery=`\nDelivery method: Delivery\nName: ${n}\nPhone: ${p}\nDelivery address: ${a}`;
+      collection=`\nCollection method: Delivery
+Name: ${n}
+Contact phone number (to be written on package): ${p}
+Delivery address: ${a}`;
+
     }else{
-      delivery='\nOrder method: Pickup';
+      let n=document.getElementById('pickupName').value.trim();
+      let d=document.getElementById('pickupDate').value;
+
+      if(!n||!d){
+        toast('Please complete all pickup details');
+        return;
+      }
+
+      collection=`\nCollection method: Pickup
+Name for package label: ${n}
+Preferred pickup date: ${d}`;
     }
   }
 
@@ -806,20 +846,21 @@ function sendProductOrder(){
 
   let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
 
-  let confirmation='';
+  let msg=`Hello KGlow Skincare and Spa,
 
-  if(hasSpa&&hasProducts){
-    confirmation='Thank you for choosing KGlow Skincare and Spa. Your spa booking and product order details have been received. Your appointment confirmation and delivery or pickup details will be communicated to you soon.';
-  }else if(hasSpa){
-    confirmation='Thank you for booking with KGlow Skincare and Spa. Your spa treatment booking and payment details have been received. Appointment confirmation details will be communicated to you soon.';
-  }else{
-    confirmation='Thank you for shopping with KGlow Skincare and Spa. Your order and payment details have been received. Your delivery date and dispatch details will be sent to you soon.';
-  }
+I have completed payment for my order. Please find my order and booking details below.
 
-  let msg=`Hello KGlow, I have made payment for my order.\n\n${lines}\n\nTotal: ${money(total)}${appointment}${delivery}\n\n${confirmation}\n\nI will attach my payment receipt here.`;
+${lines}
+
+Total: ${money(total)}${appointment}${collection}
+
+Kindly attach and send your payment receipt here on WhatsApp to enable payment verification and order validation.
+
+Your order or spa booking will be confirmed once payment has been successfully verified.`;
 
   window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
 }
+
 
 let selectedBooking=null;
 
