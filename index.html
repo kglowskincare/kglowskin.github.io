@@ -642,8 +642,9 @@ function addToCart(name,price,original){
 function updateCart(){
   let count=cart.reduce((a,b)=>a+b.qty,0);
   document.getElementById('cartCount').textContent=count;
-
+  document.getElementById('cartCountFloat').textContent=count;
 }
+
 
 function openCart(){
   renderCart();
