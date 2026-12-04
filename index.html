@@ -21,7 +21,17 @@
 @media(max-width:760px){.category-grid,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:170px}.choice-grid{grid-template-columns:1fr}.choice{min-height:190px}.head{min-height:68px}.brand{font-size:21px}.head-actions .btn{padding:9px 12px;font-size:12px}}
 
 @media(max-width:460px){.category-grid,.cards{grid-template-columns:1fr}.card img{height:220px}.hero{padding-top:40px}.head-actions .hide-mobile{display:none}.modal{padding:19px}}
+.price-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
 
+.saved-price {
+  color: #16834a;
+  font-size: 14px;
+  font-weight: 600;
+}
 </style>
 
 </head>
@@ -171,11 +181,58 @@ function goHome(){showOnly('homeView')}
 function showSaleOptions(){showOnly('saleOptions')}
 function showSpaCategories(sale){saleMode=sale;document.getElementById('spaModeLabel').textContent=sale?'30% off':'Regular prices';document.getElementById('spaTitle').textContent=sale?'30% Spa Services':'KGlow Spa Experience';document.getElementById('spaBack').textContent=sale?'← Back to sale options':'← Back to home';document.getElementById('spaCategoryGrid').innerHTML=spa.map(c=>`<button class="category" onclick="showSpaItems('${safe(c.name)}')"><strong>${c.name}</strong><span>${c.items.length} treatments · View services →</span></button>`).join('');showOnly('spaCategories');}
 function backFromSpa(){saleMode?showSaleOptions():goHome()}
-function showSpaItems(name){currentSpaCategory=name;let cat=spa.find(x=>x.name===name);document.getElementById('spaItemsTitle').textContent=name;document.getElementById('spaItemsEyebrow').textContent=saleMode?'30% clearance sale · Spa treatments':'KGlow Spa Experience · Regular prices';document.getElementById('spaCards').innerHTML=cat.items.map((s,i)=>{let price=s[2],sp=discount(price);return `<article class="card"><img src="${spaImage(name,i)}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'"><div class="card-body"><span class="pill">${s[1]||name}</span><h3>${s[0]}</h3><p class="desc">${s[3]}</p><div class="price">${saleMode?`<span class="old-price">${money(price)}</span><span class="sale-price">${money(sp)}</span>`:money(price)}</div><button class="btn" onclick="openBooking('${safe(s[0])}',${saleMode?sp:price},${price})">Book this treatment</button></div></article>`}).join('');showOnly('spaItems');}
+
+function showSpaItems(name){
+  currentSpaCategory=name;
+  let cat=spa.find(x=>x.name===name);
+  document.getElementById('spaItemsTitle').textContent=name;
+  document.getElementById('spaItemsEyebrow').textContent=
+    saleMode?'30% clearance sale · Spa treatments':'KGlow Spa Experience · Regular prices';
+
+  document.getElementById('spaCards').innerHTML=cat.items.map((s,i)=>{
+    let price=s[2],sp=discount(price);
+    return `<article class="card">
+      <img src="${spaImage(name,i)}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'">
+      <div class="card-body">
+        <span class="pill">${s[1]||name}</span>
+        <h3>${s[0]}</h3>
+        <p class="desc">${s[3]}</p>
+        <div class="price">
+          ${saleMode?discountDisplay(price):money(price)}
+        </div>
+        <button class="btn" onclick="openBooking('${safe(s[0])}',${saleMode?sp:price},${price})">Book this treatment</button>
+      </div>
+    </article>`;
+  }).join('');
+
+  showOnly('spaItems');
+}
+
 function backToSpaCategories(){showOnly('spaCategories')}
 function spaImage(category,index){const imgs={ 'Massage':['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80'],'Body Wash & Body Polish':['https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'],'Facials':['https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80'],'Manicure & Pedicure':['https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80'],'Teeth Whitening':['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80'],'Teeth Scaling & Polishing':['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80']};return imgs[category]?.[0]||'';}
 function showProductCategories(){let cats=[...new Set(products.map(p=>p[1]))];document.getElementById('productCategoryGrid').innerHTML=cats.map(c=>`<button class="category" onclick="showProductItems('${safe(c)}')"><strong>${c}</strong><span>${products.filter(p=>p[1]===c).length} products · Shop category →</span></button>`).join('');showOnly('productCategories')}
-function showProductItems(category){document.getElementById('productItemsTitle').textContent=category;document.getElementById('productCards').innerHTML=products.filter(p=>p[1]===category).map(p=>{let img='products/'+encodeURIComponent(p[3]).replace(/%2F/g,'/');return `<article class="card"><img src="${img}" alt="${p[0]}" loading="lazy" onerror="this.style.display='none'"><div class="card-body"><span class="pill">${p[1]}</span><h3>${p[0]}</h3><div class="price"><span class="old-price">${money(p[2])}</span><span class="sale-price">${money(discount(p[2]))}</span></div><button class="btn" onclick="addToCart('${safe(p[0])}',${discount(p[2])},${p[2]})">Add to Cart</button></div></article>`}).join('');showOnly('productItems')}
+
+function showProductItems(category){
+  document.getElementById('productItemsTitle').textContent=category;
+
+  document.getElementById('productCards').innerHTML=
+    products.filter(p=>p[1]===category).map(p=>{
+      let img='products/'+encodeURIComponent(p[3]).replace(/%2F/g,'/');
+
+      return `<article class="card">
+        <img src="${img}" alt="${p[0]}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-body">
+          <span class="pill">${p[1]}</span>
+          <h3>${p[0]}</h3>
+          <div class="price">${discountDisplay(p[2])}</div>
+          <button class="btn" onclick="addToCart('${safe(p[0])}',${discount(p[2])},${p[2]})">Add to Cart</button>
+        </div>
+      </article>`;
+    }).join('');
+
+  showOnly('productItems');
+}
+
 function safe(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
 function addToCart(name,price,original){let found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,original,qty:1});updateCart();toast(name+' added to cart')}
 function updateCart(){let count=cart.reduce((a,b)=>a+b.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartCountFloat').textContent=count}
