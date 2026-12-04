@@ -477,6 +477,54 @@ function backFromSpa(){
   saleMode?showSaleOptions():goHome();
 }
 
+function spaImage(category, index) {
+  const images = {
+    "Body Massage": [
+      "Swedish-Massage.jpg.jpg",
+      "Deep-Tissue-Massage.jpg.jpg",
+      "Hot-Stone-Massage.jpg.jpg"
+    ],
+
+    "Body Wash & Body Polish": [
+      "Deep-Hydrating-Wash.jpg.jpg",
+      "Images/Moroccan-Body-Polish.jpg.PNG",
+      "Images/Hammam-Body-Bath-and-Polish.jpg.JPG"
+    ],
+
+    "Facials": [
+      "Classic-facial.jpg.jpg",
+      "Led-Therapy-Facial.jpg.jpg",
+      "Dermaplanning-facials.jpg.jpg",
+      "Vampire-Infusion-Facials.jpg.jpg",
+      "Micro-Needing-Facials.jpg.jpg",
+      "High-Frequency-Facials.jpg.jpg",
+      "Deep-Cleansing-Facials.jpg.jpg"
+    ],
+
+    "Manicure & Pedicure": [
+      "Classic-Leg-wash.jpg.jpg",
+      "Images/Classic-Manicure.jpg.jpg",
+      "Images/Mani-Pedi-Set.jpg.jpg",
+      "Jelly Pedicure.jpg.jpg",
+      "Magarita-Leg-wash.jpg.jpg"
+    ],
+
+    "Teeth Whitening": [
+      "Teeth-Whitening-(Per-Session).jpg.jpg",
+      "Platinum-Whitening.jpg.jpg",
+      "Diamond-Whitening.jpg.jpg"
+    ],
+
+    "Teeth Scaling & Polishing": [
+      "Images/Essential-Teeth-Scaling.jpg.jpg",
+      "Images/Classic-Scale-and-Polish.jpg.jpg",
+      "Images/Signature-Clean.jpg.jpg"
+    ]
+  };
+
+  return images[category]?.[index] || "";
+}
+
 function showSpaItems(name){
   currentSpaCategory=name;
 
