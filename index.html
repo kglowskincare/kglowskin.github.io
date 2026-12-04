@@ -421,6 +421,45 @@ function showOnly(id){sections.forEach(x=>document.getElementById(x).classList.t
 function goHome(){showOnly('homeView')}
 function showSaleOptions(){showOnly('saleOptions')}
 
+
+function safe(value){
+  return String(value).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+function showProductCategories(){
+  const categories=[...new Set(products.map(p=>p[1]))];
+
+  document.getElementById('productCategoryGrid').innerHTML=categories.map(category=>
+    `<button class="category" onclick="showProductItems('${safe(category)}')">
+      <strong>${category}</strong>
+      <span>${products.filter(p=>p[1]===category).length} products · View products →</span>
+    </button>`
+  ).join('');
+
+  showOnly('productCategories');
+}
+
+function showProductItems(category){
+  document.getElementById('productItemsTitle').textContent=category;
+
+  document.getElementById('productCards').innerHTML=products
+    .filter(p=>p[1]===category)
+    .map(p=>{
+      const [name,cat,price,file]=p;
+
+      return `<article class="card">
+        <img src="Images/${file}" alt="${name}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-body">
+          <h3>${name}</h3>
+          ${discountDisplay(price)}
+          <button class="btn" onclick="addToCart('${safe(name)}',${discount(price)},${price})">Add to Cart</button>
+        </div>
+      </article>`;
+    }).join('');
+
+  showOnly('productItems');
+}
+
 function showSpaCategories(sale){
   saleMode=sale;
   document.getElementById('spaModeLabel').textContent=sale?'30% off':'Regular prices';
@@ -472,26 +511,26 @@ function showSpaNotice(title,message,callback){
     if(callback)callback();
   };
 }
-
+function backToSpaCategories(){
+  showOnly('spaCategories');
+}
 function backFromSpa(){
   saleMode?showSaleOptions():goHome();
 }
 
-function spaImage(category, index) {
-  const images = {
-    "Body Massage": [
+function spaImage(category,index){
+  const images={
+    "Body Massage":[
       "Swedish-Massage.jpg.jpg",
       "Deep-Tissue-Massage.jpg.jpg",
       "Hot-Stone-Massage.jpg.jpg"
     ],
-
-    "Body Wash & Body Polish": [
+    "Body Wash & Body Polish":[
       "Deep-Hydrating-Wash.jpg.jpg",
       "Moroccan-Body-Polish.jpg.PNG",
       "Hammam-Body-Bath-and-Polish.jpg.JPG"
     ],
-
-    "Facials": [
+    "Facials":[
       "Classic-facial.jpg.jpg",
       "Led-Therapy-Facial.jpg.jpg",
       "Dermaplanning-facials.jpg.jpg",
@@ -500,29 +539,26 @@ function spaImage(category, index) {
       "High-Frequency-Facials.jpg.jpg",
       "Deep-Cleansing-Facials.jpg.jpg"
     ],
-
-    "Manicure & Pedicure": [
+    "Manicure & Pedicure":[
       "Classic-Leg-wash.jpg.jpg",
       "Classic-Manicure.jpg.jpg",
       "Mani-Pedi-Set.jpg.jpg",
       "Jelly Pedicure.jpg.jpg",
       "Magarita-Leg-wash.jpg.jpg"
     ],
-
-    "Teeth Whitening": [
+    "Teeth Whitening":[
       "Teeth-Whitening-(Per-Session).jpg.jpg",
       "Platinum-Whitening.jpg.jpg",
       "Diamond-Whitening.jpg.jpg"
     ],
-
-    "Teeth Scaling & Polishing": [
+    "Teeth Scaling & Polishing":[
       "Essential-Teeth-Scaling.jpg.jpg",
       "Classic-Scale-and-Polish.jpg.jpg",
       "Signature-Clean.jpg.jpg"
     ]
   };
 
-  return images[category]?.[index] || "";
+  return images[category]?.[index]||"";
 }
 
 function showSpaItems(name){
@@ -584,22 +620,21 @@ function showSpaItems(name){
 }
 
 function handleSpaAction(name,price,original){
-  let item=spa.flatMap(c=>c.items).find(s=>s[0]===name);
   let note='';
 
   if(currentSpaCategory==='Facials'){
-    note='Please Note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.';
+    note='Please Note: This treatment may not be suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel. Please discuss any skin concerns with a qualified skincare professional first.';
 
     if(name==='Vampire Infusion Facial'){
-      note+=' This treatment is also not suitable for clients with active acne, open wounds, or skin irritation.';
+      note+=' Please discuss suitability with a qualified professional before booking.';
     }
 
     if(name==='Microneedling Facial'){
-      note+=' Not suitable during pregnancy, breastfeeding, active acne, cold sores, or skin infection.';
+      note+=' Please discuss suitability with a qualified professional before booking, especially during pregnancy or if you have a skin infection or active cold sores.';
     }
 
     if(name==='High Frequency Facial'){
-      note+=' Not suitable during pregnancy, or for clients with a pacemaker, metal implants, or epilepsy.';
+      note+=' Please discuss suitability with a qualified professional if you are pregnant or have a pacemaker, metal implants, or epilepsy.';
     }
   }
 
@@ -609,9 +644,6 @@ function handleSpaAction(name,price,original){
     addSpaToCart(name,price,original);
   }
 }
-
-
-
 
 function addSpaToCart(name,price,original){
   let found=cart.find(x=>x.name===name&&x.type==='spa');
@@ -644,7 +676,6 @@ function updateCart(){
   document.getElementById('cartCount').textContent=count;
   document.getElementById('cartCountFloat').textContent=count;
 }
-
 
 function openCart(){
   renderCart();
@@ -736,16 +767,20 @@ function sendProductOrder(){
   let hasProducts=cart.some(x=>x.type==='product');
 
   let appointment='';
+
   if(hasSpa){
     let date=document.getElementById('appointmentDate').value;
+
     if(!date){
       toast('Please choose your spa appointment date');
       return;
     }
+
     appointment='\nAppointment date: '+date;
   }
 
   let delivery='';
+
   if(hasProducts){
     let method=document.getElementById('deliveryType').value;
 
@@ -795,10 +830,28 @@ function openBooking(name,price,original){
 function sendBooking(){
   toast('Your spa treatment is in the cart. Continue to checkout to choose your appointment date.');
 }
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(x=>x.classList.remove('show'))});
-document.getElementById('year').textContent=new Date().getFullYear();updateCart();
+
+function toast(t){
+  let e=document.getElementById('toast');
+  e.textContent=t;
+  e.style.display='block';
+  setTimeout(()=>e.style.display='none',2200);
+}
+
+document.querySelectorAll('.overlay').forEach(o=>
+  o.addEventListener('click',e=>{
+    if(e.target===o)o.classList.remove('show');
+  })
+);
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.overlay.show').forEach(x=>x.classList.remove('show'));
+  }
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+updateCart();
 </script>
 </body>
 </html>
