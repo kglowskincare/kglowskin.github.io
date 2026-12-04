@@ -74,7 +74,16 @@
 <script>
 const WHATSAPP='2348107380633';
 const money=n=>'₦'+Number(n).toLocaleString('en-NG');
-const discount=n=>Math.round(n*.7);
+
+const discount=n=>Math.round(n*0.7);
+
+const discountDisplay=n=>`
+  <div class="price-details">
+    <span class="old-price">${money(n)}</span>
+    <span class="saved-price">You save ${money(n-discount(n))} (30%)</span>
+    <strong class="sale-price">${money(discount(n))}</strong>
+  </div>
+`;
 const products=[
 ['3D Whitening Face Cream','Face Creams',7000,'3d whitening face cream .PNG'],
 ['Treatment Face Cream','Face Creams',6000,'Treatment face cream .PNG'],
