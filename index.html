@@ -461,7 +461,7 @@ function showProductItems(category){
       const [name,cat,price,file]=p;
 
       return `<article class="card">
-        <img src="Images/${file}" alt="${name}" loading="lazy" onerror="this.style.display='none'">
+        <img src="${file}" alt="${name}" loading="lazy" onerror="this.style.display='none'">
         <div class="card-body">
           <h3>${name}</h3>
           ${discountDisplay(price)}
