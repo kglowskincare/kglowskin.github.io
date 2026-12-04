@@ -140,37 +140,188 @@ const products=[
 ['Knuckles Fade Off Cleanser','Dark Knuckles',7000,'Knuckles fade off cleanser .PNG'],
 ['Stretch Mark Cream','Stretch Mark Care',7000,'Stretch mark cream .PNG']
 ];
-const spa=[
-{name:'Massage',items:[
-['Swedish Massage','30 / 60 minutes',20000,'A relaxing massage experience designed to ease everyday tension and help you unwind.'],
-['Deep Tissue Massage','30 / 60 minutes',20000,'A focused massage using firm pressure to work on areas of muscle tension.'],
-['Hot Stone Massage','30 / 60 minutes',20000,'A soothing massage experience using warm stones to encourage relaxation.']]},
-{name:'Body Wash & Body Polish',items:[
-['Deep Hydrating Body Wash','',30000,'A warm, relaxing spa ritual for soft, deeply hydrated skin. Your body is cleansed gently with warm water using slow, soothing strokes.'],
-['Moroccan Body Polish','',35000,'A body-polishing treatment that exfoliates dull surface buildup and leaves skin feeling smooth and refreshed.'],
-['Hammam Body Bath and Polish','',40000,'A traditional-inspired cleansing and polishing experience for refreshed, smoother-feeling skin.']]},
-{name:'Facials',items:[
-['Classic Facial','',12000,'A refreshing facial cleanse to leave your skin feeling clean, comfortable and cared for.'],
-['LED Therapy Facial','',17000,'A facial treatment paired with LED light therapy as part of a tailored skincare session.'],
-['Dermaplaning Facial','',20000,'A professional exfoliating facial treatment that helps remove dead surface skin cells.'],
-['Vampire Infusion Facial','',20000,'A specialised facial service. Treatment suitability is assessed during consultation.'],
-['Microneedling Facial','',20000,'A professional skin treatment that should be selected following a suitability consultation.'],
-['High Frequency Facial','',20000,'A facial treatment using high-frequency technology as part of a professional skincare routine.'],
-['Deep Cleansing Facial','',25000,'A deep clean for clogged, breakout-prone skin. Helps clear inner pimples, blackheads, and whiteheads. Unclogs pores, removes buildup and excess oil, and leaves skin feeling clean, soft, and fresh. Ideal for oily, congested, and breakout-prone skin.']]},
-{name:'Manicure & Pedicure',items:[
-['Classic Pedicure','',7000,'A neat, refreshing foot-care treatment.'],
-['Classic Manicure','',3000,'A simple nail-care treatment for tidy, well-groomed hands.'],
-['Mani-Pedi Set','',10000,'A combined manicure and pedicure care session.'],
-['Petal Jelly Pedicure','',10000,'A relaxing jelly pedicure experience for refreshed feet.'],
-['Margarita Feet Wash','',15000,'A refreshing foot wash and care experience.']]},
-{name:'Teeth Whitening',items:[
-['Pearl White','20 minutes',20000,'A teeth-whitening session for light surface stains. Results vary by person.'],
-['Ultimate White','30 minutes',30000,'2–4 shades whiter (results vary by person). Best for light and moderate surface stains from tea, coffee, and smoking.'],
-['Diamond White','40 minutes',40000,'5–10 shades whiter (results vary by person). For deeper or heavier surface stains from tea, coffee, wine, or smoking. Results vary by person.']]},
-{name:'Teeth Scaling & Polishing',items:[
-['Essential Teeth Scaling','',20000,'A professional teeth-cleaning service to help remove plaque and buildup.'],
-['Classic Scale and Polish','',30000,'A teeth scaling and polishing package for a cleaner, fresher-feeling smile.'],
-['Signature Clean','',60000,'A more comprehensive teeth-cleaning package. A dental professional should assess suitability.']]}
+
+const spa = [
+  {
+    name: "Body Massage",
+    items: [
+      [
+        "Swedish Massage",
+        "30 / 60 minutes",
+        20000,
+        "A gentle, full body massage for deep rest. Long, smooth strokes and light to medium pressure to ease tension, calm stress, and leave you feeling soft and rested. Perfect for first time guests or anyone who needs to slow down."
+      ],
+      [
+        "Deep Tissue Massage",
+        "30 / 60 minutes",
+        20000,
+        "A slow, firm massage for stubborn tension and knots. Deep pressure on back, neck, and shoulders to release tightness that has been there a long time. Best for stiff muscles and lower back tension."
+      ],
+      [
+        "Hot Stone Massage",
+        "30 / 60 minutes",
+        20000,
+        "A warm, deeply relaxing massage using smooth heated stones. Gentle warmth softens tight muscles and calms the body, without firm pressure. Perfect if you feel cold, tired, or very stiff."
+      ]
+    ]
+  },
+
+  {
+    name: "Body Wash & Body Polish",
+    items: [
+      [
+        "Deep Hydrating Body Wash",
+        "",
+        30000,
+        "A warm, relaxing spa ritual for soft, deeply hydrated skin. Your body is cleansed gently with warm water using slow, soothing strokes. The treatment softens dry, rough, and dull skin and leaves you feeling calm, fresh, and renewed. Perfect if your skin feels dry, tight, or tired, or if you want to relax before a massage or facial. Finished with a warm towel wrap and a light moisturising finish to lock in softness."
+      ],
+      [
+        "Moroccan Body Polish",
+        "",
+        35000,
+        "Our Moroccan Body Polish is a relaxing spa treatment that gently removes dull, rough skin and uneven skin tone through Moroccan ritual bath and steam, leaving your body feeling silky, fresh, and renewed instantly. It is perfect if your skin needs care, feels rough, dull, or uneven."
+      ],
+      [
+        "Hammam Body Bath and Polish",
+        "",
+        40000,
+        "Reveal a brighter, more luminous look. This is our signature ritual for skin that looks dull and tired. In one relaxing session, your skin is left feeling silky smooth, looking brighter and more even, with a fresh, radiant glow that you can see and feel. Perfect for dull skin, uneven tone, dark patches, and rough texture. Perfect before a special occasion, a photoshoot, or whenever you want to feel refreshed."
+      ]
+    ]
+  },
+
+  {
+    name: "Facials",
+    items: [
+      [
+        "Classic Facial",
+        "",
+        12000,
+        "For clean, fresh, healthy skin. Leaves your skin feeling clean, soft, smooth, and refreshed, with a natural glow. Perfect for a regular skin reset."
+      ],
+      [
+        "LED Therapy Facial",
+        "",
+        17000,
+        "A non invasive facial treatment that uses light technology to improve the appearance of the skin. It is recommended for dull, uneven, congested, and breakout prone skin, as well as for clients seeking to support overall skin health and radiance."
+      ],
+      [
+        "Dermaplaning Facial",
+        "",
+        20000,
+        "Gently removes fine vellus hair, commonly known as peach fuzz, and dull surface skin. Leaves skin feeling silky smooth, looking brighter, more even, and refreshed."
+      ],
+      [
+        "Vampire Infusion Facial",
+        "",
+        20000,
+        "An advanced facial for deeper skin renewal. This facial uses an artificial blood plasma to help improve the appearance of dull, tired, uneven skin, fine lines and hyperpigmentation. The plasma is applied to the skin to support a fresher, smoother, more radiant look over time. Perfect if your skin looks tired, dull, or uneven, or if you want a deeper glow that lasts."
+      ],
+      [
+        "Microneedling Facial",
+        "",
+        20000,
+        "A clinical skin renewal treatment for visibly smoother, firmer, and more even skin. Ideal for fine lines, acne marks, uneven texture, and dull complexion. This treatment supports natural skin renewal, leaving the skin looking refreshed, refined, and radiant over time."
+      ],
+      [
+        "High Frequency Facial",
+        "",
+        20000,
+        "A professional treatment for acne prone skin. Helps calm breakouts, reduce redness, dry active pimples, control oil, and support clearer skin over time. Ideal for oily skin, clogged pores, and recurring acne."
+      ],
+      [
+        "Deep Cleansing Facial",
+        "",
+        25000,
+        "A deep clean for clogged, breakout prone skin. Helps clear inner pimples, blackheads, and whiteheads. Unclogs pores, removes buildup and excess oil, and leaves skin feeling clean, soft, and fresh. Ideal for oily, congested, and breakout prone skin."
+      ]
+    ]
+  },
+
+  {
+    name: "Manicure & Pedicure",
+    items: [
+      [
+        "Classic Pedicure",
+        "",
+        7000,
+        "Your feet carry you through everything. It is time they are cared for like they matter. Unravel cracked feet and reduce calluses while leaving your feet soft, smooth, fresh and beautifully cared for."
+      ],
+      [
+        "Classic Manicure",
+        "",
+        3000,
+        "Soft, smooth, neat hands that look clean, fresh, and beautifully cared for. Nails shaped to perfection, skin soft to touch, and a finish that makes every gesture look elegant. Hands that speak luxury before you do."
+      ],
+      [
+        "Mani-Pedi Set",
+        "",
+        10000,
+        "Our Mani-Pedi Set is the complete care for your hands and feet in one relaxing session."
+      ],
+      [
+        "Petal Jelly Pedicure",
+        "",
+        10000,
+        "This is luxury in its softest form. Our Petal Jelly Pedicure is a warm, silky soak with soft petals, made to pamper your feet like never before. Your feet come out feeling extra soft, smooth, and deeply relaxed, with a fresh, beautiful glow."
+      ],
+      [
+        "Margarita Feet Wash",
+        "",
+        15000,
+        "Made specially for the upper skin of the feet. This is for the part everybody sees. The part that gets dark, dry, and dull from sun, dust, and shoes. Our Margarita Feet Wash leaves the upper skin of your feet looking brighter, smoother, and fresher. Soft to touch, clean, even, and beautifully cared for. Perfect if the top of your feet looks darker than the rest of your skin, or if you want to wear open shoes with confidence."
+      ]
+    ]
+  },
+
+  {
+    name: "Teeth Whitening",
+    items: [
+      [
+        "Pearl White",
+        "20 minutes",
+        20000,
+        "1–2 shades whiter (results vary per person). Perfect if your teeth look cleaner, fresher, and naturally brighter, and you want to enhance your smile by just a shade."
+      ],
+      [
+        "Ultimate White",
+        "30 minutes",
+        30000,
+        "2–4 shades whiter (results vary by person). Best for light and moderate stains from tea, coffee, and smoking. Heavy or deep stains may need more sessions."
+      ],
+      [
+        "Diamond White",
+        "40 minutes",
+        40000,
+        "5–10 shades whiter (results vary per person). For people with deep to heavy surface stains from tea, coffee, wine, or smoking, where the stain is on the outside of the tooth."
+      ]
+    ]
+  },
+
+  {
+    name: "Teeth Scaling & Polishing",
+    items: [
+      [
+        "Essential Teeth Scaling",
+        "",
+        20000,
+        "Removes tartar and plaque from the inside out. Leaves teeth smooth and fresh."
+      ],
+      [
+        "Classic Scale and Polish",
+        "",
+        30000,
+        "Scaling and Polishing Only. For clean, fresh teeth without whitening. Best for light tartar, fresh breath, and a clean feeling. Your teeth will feel smooth and look cleaner and fresher. Light surface stains will look lighter."
+      ],
+      [
+        "Signature Clean",
+        "",
+        60000,
+        "This is a 3-in-1 package that involves teeth whitening, teeth scaling and teeth polishing."
+      ]
+    ]
+  }
+
 ];
 </script>
 <script>
