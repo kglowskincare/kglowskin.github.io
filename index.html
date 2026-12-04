@@ -330,74 +330,317 @@ const sections=['homeView','saleOptions','spaCategories','spaItems','productCate
 function showOnly(id){sections.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
 function goHome(){showOnly('homeView')}
 function showSaleOptions(){showOnly('saleOptions')}
-function showSpaCategories(sale){saleMode=sale;document.getElementById('spaModeLabel').textContent=sale?'30% off':'Regular prices';document.getElementById('spaTitle').textContent=sale?'30% Spa Services':'KGlow Spa Experience';document.getElementById('spaBack').textContent=sale?'← Back to sale options':'← Back to home';document.getElementById('spaCategoryGrid').innerHTML=spa.map(c=>`<button class="category" onclick="showSpaItems('${safe(c.name)}')"><strong>${c.name}</strong><span>${c.items.length} treatments · View services →</span></button>`).join('');showOnly('spaCategories');}
-function backFromSpa(){saleMode?showSaleOptions():goHome()}
+
+function showSpaCategories(sale){
+  saleMode=sale;
+  document.getElementById('spaModeLabel').textContent=sale?'30% off':'Regular prices';
+  document.getElementById('spaTitle').textContent=sale?'30% Spa Services':'KGlow Spa Experience';
+  document.getElementById('spaBack').textContent=sale?'← Back to sale options':'← Back to home';
+
+  document.getElementById('spaCategoryGrid').innerHTML=spa.map(c=>
+    `<button class="category" onclick="showSpaCategory('${safe(c.name)}')">
+      <strong>${c.name}</strong>
+      <span>${c.items.length} treatments · View services →</span>
+    </button>`
+  ).join('');
+
+  showOnly('spaCategories');
+}
+
+function showSpaCategory(name){
+  if(name==='Teeth Whitening'){
+    showSpaNotice(
+      'Good to know',
+      'Teeth whitening is not suitable for everyone. Please let us know when booking if you are pregnant, have sensitive teeth, gum pain, cavities, or recent dental work. If you have any dental concerns, please check with your dentist first. Some sensitivity after whitening is normal and usually settles quickly.',
+      ()=>showSpaItems(name)
+    );
+    return;
+  }
+
+  showSpaItems(name);
+}
+
+function showSpaNotice(title,message,callback){
+  let old=document.getElementById('spaNoticeOverlay');
+  if(old)old.remove();
+
+  let overlay=document.createElement('div');
+  overlay.id='spaNoticeOverlay';
+  overlay.className='overlay show';
+  overlay.innerHTML=`
+    <div class="modal">
+      <h2>${title}</h2>
+      <p>${message}</p>
+      <button class="btn" id="spaNoticeConfirm" style="width:100%">Got it</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById('spaNoticeConfirm').onclick=()=>{
+    overlay.remove();
+    if(callback)callback();
+  };
+}
+
+function backFromSpa(){
+  saleMode?showSaleOptions():goHome();
+}
 
 function showSpaItems(name){
   currentSpaCategory=name;
+
   let cat=spa.find(x=>x.name===name);
+  if(!cat)return;
+
   document.getElementById('spaItemsTitle').textContent=name;
   document.getElementById('spaItemsEyebrow').textContent=
     saleMode?'30% clearance sale · Spa treatments':'KGlow Spa Experience · Regular prices';
 
-  document.getElementById('spaCards').innerHTML=cat.items.map((s,i)=>{
-    let price=s[2],sp=discount(price);
-    return `<article class="card">
-      <img src="${spaImage(name,i)}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'">
-      <div class="card-body">
-        <span class="pill">${s[1]||name}</span>
-        <h3>${s[0]}</h3>
-        <p class="desc">${s[3]}</p>
-        <div class="price">
-          ${saleMode?discountDisplay(price):money(price)}
-        </div>
-        <button class="btn" onclick="openBooking('${safe(s[0])}',${saleMode?sp:price},${price})">Book this treatment</button>
-      </div>
-    </article>`;
-  }).join('');
+  let intro='';
 
-  showOnly('spaItems');
-}
+  if(name==='Facials'){
+    intro=`
+      <div class="account">
+        <h3>Facial Services</h3>
+        <p>Your face tells your story first. It deserves more than a quick wash.</p>
+        <p>At Kglow Skincare and Spa, our facials are calm, gentle, and made for your skin type. Whether your skin is dry, oily, dull, sensitive, or breaking out, we have a facial that will leave you feeling clean, fresh, and confident.</p>
+        <p>Every facial is done in a quiet, relaxing room, with time to breathe and rest.</p>
+        <p>Choose your facial below and book your session.</p>
+      </div>`;
+  }
 
-function backToSpaCategories(){showOnly('spaCategories')}
-function spaImage(category,index){const imgs={ 'Massage':['https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80'],'Body Wash & Body Polish':['https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'],'Facials':['https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80'],'Manicure & Pedicure':['https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80'],'Teeth Whitening':['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80'],'Teeth Scaling & Polishing':['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80']};return imgs[category]?.[0]||'';}
-function showProductCategories(){let cats=[...new Set(products.map(p=>p[1]))];document.getElementById('productCategoryGrid').innerHTML=cats.map(c=>`<button class="category" onclick="showProductItems('${safe(c)}')"><strong>${c}</strong><span>${products.filter(p=>p[1]===c).length} products · Shop category →</span></button>`).join('');showOnly('productCategories')}
+  if(name==='Teeth Scaling & Polishing'){
+    intro=`
+      <div class="account">
+        <p>Teeth scaling is different from teeth whitening. Scaling removes tartar and plaque that brushing cannot remove from the outside and inside of the tooth.</p>
+        <p>Polishing smooths your teeth after scaling. Your teeth feel clean, smooth, and fresh.</p>
+      </div>`;
+  }
 
-function showProductItems(category){
-  document.getElementById('productItemsTitle').textContent=category;
-
-  document.getElementById('productCards').innerHTML=
-    products.filter(p=>p[1]===category).map(p=>{
-      let img='products/'+encodeURIComponent(p[3]).replace(/%2F/g,'/');
+  document.getElementById('spaCards').innerHTML=
+    intro+cat.items.map((s,i)=>{
+      let price=s[2];
+      let finalPrice=saleMode?discount(price):price;
 
       return `<article class="card">
-        <img src="${img}" alt="${p[0]}" loading="lazy" onerror="this.style.display='none'">
+        <img src="${spaImage(name,i)}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'">
         <div class="card-body">
-          <span class="pill">${p[1]}</span>
-          <h3>${p[0]}</h3>
-          <div class="price">${discountDisplay(p[2])}</div>
-          <button class="btn" onclick="addToCart('${safe(p[0])}',${discount(p[2])},${p[2]})">Add to Cart</button>
+          <span class="pill">${s[1]||name}</span>
+          <h3>${s[0]}</h3>
+          <p class="desc">${s[3]}</p>
+          <div class="price">
+            ${saleMode?discountDisplay(price):money(price)}
+          </div>
+          <button class="btn" onclick="handleSpaAction('${safe(s[0])}',${finalPrice},${price})">
+            Add to Cart
+          </button>
+          <button class="btn" style="margin-top:8px;background:#315b43" onclick="handleSpaAction('${safe(s[0])}',${finalPrice},${price})">
+            Book This Treatment
+          </button>
         </div>
       </article>`;
     }).join('');
 
-  showOnly('productItems');
+  showOnly('spaItems');
 }
 
-function safe(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
-function addToCart(name,price,original){let found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,original,qty:1});updateCart();toast(name+' added to cart')}
-function updateCart(){let count=cart.reduce((a,b)=>a+b.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartCountFloat').textContent=count}
-function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('show')}
-function renderCart(){let el=document.getElementById('cartContents');if(!cart.length){el.innerHTML='<div class="empty">Your cart is empty.</div>';document.getElementById('cartTotal').textContent=money(0);return}el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><div><strong>${x.name}</strong><br><span class="muted">${money(x.price)} each</span><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button><button class="back" onclick="removeCart(${i})">Remove</button></div></div><strong>${money(x.price*x.qty)}</strong></div>`).join('');document.getElementById('cartTotal').textContent=money(cart.reduce((a,b)=>a+b.price*b.qty,0))}
-function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();renderCart()}
-function removeCart(i){cart.splice(i,1);updateCart();renderCart()}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function openCheckout(){if(!cart.length){toast('Your cart is empty');return}closeModal('cartOverlay');document.getElementById('checkoutSummary').innerHTML=cart.map(x=>`<div class="cart-row"><span>${x.name} × ${x.qty}</span><strong>${money(x.price*x.qty)}</strong></div>`).join('')+`<div class="cart-row"><strong>Total</strong><strong>${money(cart.reduce((a,b)=>a+b.price*b.qty,0))}</strong></div>`;document.getElementById('checkoutOverlay').classList.add('show')}
-function toggleDeliveryFields(){document.getElementById('deliveryFields').classList.toggle('hidden',document.getElementById('deliveryType').value!=='Delivery')}
-function sendProductOrder(){if(!cart.length)return;let method=document.getElementById('deliveryType').value;let extra='';if(method==='Delivery'){let n=document.getElementById('customerName').value.trim(),p=document.getElementById('customerPhone').value.trim(),a=document.getElementById('customerAddress').value.trim();if(!n||!p||!a){toast('Please complete delivery details');return}extra=`\nName: ${n}\nPhone: ${p}\nDelivery address: ${a}`}let lines=cart.map(x=>`- ${x.name} x${x.qty}: ${money(x.price*x.qty)}`).join('\n');let total=cart.reduce((a,b)=>a+b.price*b.qty,0);let msg=`Hello KGlow, I have made payment for this order.\n\n${lines}\n\nTotal: ${money(total)}\nOrder method: ${method}${extra}\n\nI will attach my payment receipt here.`;window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');}
+function handleSpaAction(name,price,original){
+  let item=spa.flatMap(c=>c.items).find(s=>s[0]===name);
+  let note='';
+
+  if(currentSpaCategory==='Facials'){
+    note='Please Note: This treatment is not suitable for clients with active acne, open wounds, skin irritation, sunburn, or recent chemical peel.';
+
+    if(name==='Vampire Infusion Facial'){
+      note+=' This treatment is also not suitable for clients with active acne, open wounds, or skin irritation.';
+    }
+
+    if(name==='Microneedling Facial'){
+      note+=' Not suitable during pregnancy, breastfeeding, active acne, cold sores, or skin infection.';
+    }
+
+    if(name==='High Frequency Facial'){
+      note+=' Not suitable during pregnancy, or for clients with a pacemaker, metal implants, or epilepsy.';
+    }
+  }
+
+  if(note){
+    showSpaNotice('Please Note',note,()=>addSpaToCart(name,price,original));
+  }else{
+    addSpaToCart(name,price,original);
+  }
+}
+
+
+function addToCart(name,price,original){
+  let found=cart.find(x=>x.name===name&&x.type==='product');
+
+  if(found){
+    found.qty++;
+  }else{
+    cart.push({name,price,original,qty:1,type:'product'});
+  }
+
+  updateCart();
+  toast(name+' added to cart');
+}
+
+function updateCart(){
+  let count=cart.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartCountFloat').textContent=count;
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('show');
+}
+
+function renderCart(){
+  let el=document.getElementById('cartContents');
+
+  if(!cart.length){
+    el.innerHTML='<div class="empty">Your cart is empty.</div>';
+    document.getElementById('cartTotal').textContent=money(0);
+    return;
+  }
+
+  el.innerHTML=cart.map((x,i)=>`
+    <div class="cart-row">
+      <div>
+        <strong>${x.name}</strong>
+        <br>
+        <span class="muted">${x.type==='spa'?'Spa treatment':'Skincare product'} · ${money(x.price)} each</span>
+        <div class="qty">
+          <button onclick="changeQty(${i},-1)">−</button>
+          ${x.qty}
+          <button onclick="changeQty(${i},1)">+</button>
+          <button class="back" onclick="removeCart(${i})">Remove</button>
+        </div>
+      </div>
+      <strong>${money(x.price*x.qty)}</strong>
+    </div>
+  `).join('');
+
+  document.getElementById('cartTotal').textContent=
+    money(cart.reduce((a,b)=>a+b.price*b.qty,0));
+}
+
+function changeQty(i,d){
+  cart[i].qty+=d;
+  if(cart[i].qty<=0)cart.splice(i,1);
+  updateCart();
+  renderCart();
+}
+
+function removeCart(i){
+  cart.splice(i,1);
+  updateCart();
+  renderCart();
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+
+function openCheckout(){
+  if(!cart.length){
+    toast('Your cart is empty');
+    return;
+  }
+
+  closeModal('cartOverlay');
+
+  let hasSpa=cart.some(x=>x.type==='spa');
+  let hasProducts=cart.some(x=>x.type==='product');
+
+  document.getElementById('appointmentFields').classList.toggle('hidden',!hasSpa);
+  document.getElementById('deliveryChoice').classList.toggle('hidden',!hasProducts);
+
+  document.getElementById('checkoutSummary').innerHTML=
+    cart.map(x=>`
+      <div class="cart-row">
+        <span>${x.name} × ${x.qty}</span>
+        <strong>${money(x.price*x.qty)}</strong>
+      </div>
+    `).join('')+
+    `<div class="cart-row"><strong>Total</strong><strong>${money(cart.reduce((a,b)=>a+b.price*b.qty,0))}</strong></div>`;
+
+  document.getElementById('checkoutOverlay').classList.add('show');
+}
+
+function toggleDeliveryFields(){
+  let choice=document.getElementById('deliveryType').value;
+  document.getElementById('deliveryFields').classList.toggle('hidden',choice!=='Delivery');
+}
+
+function sendProductOrder(){
+  if(!cart.length)return;
+
+  let hasSpa=cart.some(x=>x.type==='spa');
+  let hasProducts=cart.some(x=>x.type==='product');
+
+  let appointment='';
+  if(hasSpa){
+    let date=document.getElementById('appointmentDate').value;
+    if(!date){
+      toast('Please choose your spa appointment date');
+      return;
+    }
+    appointment='\nAppointment date: '+date;
+  }
+
+  let delivery='';
+  if(hasProducts){
+    let method=document.getElementById('deliveryType').value;
+
+    if(method==='Delivery'){
+      let n=document.getElementById('customerName').value.trim();
+      let p=document.getElementById('customerPhone').value.trim();
+      let a=document.getElementById('customerAddress').value.trim();
+
+      if(!n||!p||!a){
+        toast('Please complete your delivery details');
+        return;
+      }
+
+      delivery=`\nDelivery method: Delivery\nName: ${n}\nPhone: ${p}\nDelivery address: ${a}`;
+    }else{
+      delivery='\nOrder method: Pickup';
+    }
+  }
+
+  let lines=cart.map(x=>
+    `- ${x.name} × ${x.qty}: ${money(x.price*x.qty)} (${x.type==='spa'?'Spa treatment':'Skincare product'})`
+  ).join('\n');
+
+  let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+
+  let confirmation='';
+
+  if(hasSpa&&hasProducts){
+    confirmation='Thank you for choosing KGlow Skincare and Spa. Your spa booking and product order details have been received. Your appointment confirmation and delivery or pickup details will be communicated to you soon.';
+  }else if(hasSpa){
+    confirmation='Thank you for booking with KGlow Skincare and Spa. Your spa treatment booking and payment details have been received. Appointment confirmation details will be communicated to you soon.';
+  }else{
+    confirmation='Thank you for shopping with KGlow Skincare and Spa. Your order and payment details have been received. Your delivery date and dispatch details will be sent to you soon.';
+  }
+
+  let msg=`Hello KGlow, I have made payment for my order.\n\n${lines}\n\nTotal: ${money(total)}${appointment}${delivery}\n\n${confirmation}\n\nI will attach my payment receipt here.`;
+
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+}
+
 let selectedBooking=null;
-function openBooking(name,price,original){selectedBooking={name,price,original};document.getElementById('bookingService').innerHTML=`<strong>${name}</strong><br>${saleMode?`<span class="old-price">${money(original)}</span>`:''}<strong>${money(price)}</strong><br><span class="muted">${saleMode?'30% clearance sale price':'Regular price'}</span>`;document.getElementById('bookingPhone').value='';document.getElementById('bookingOverlay').classList.add('show')}
-function sendBooking(){let phone=document.getElementById('bookingPhone').value.trim();if(!phone){toast('Please enter your phone number');return}let msg=`Hello KGlow, I would like to book this spa treatment:\nService: ${selectedBooking.name}\nPrice: ${money(selectedBooking.price)}\nPhone: ${phone}\nPlease confirm availability. I will attach my payment receipt here.`;window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank')}
+
+function openBooking(name,price,original){
+  addSpaToCart(name,price,original);
+}
+
+function sendBooking(){
+  toast('Your spa treatment is in the cart. Continue to checkout to choose your appointment date.');
+}
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.show').forEach(x=>x.classList.remove('show'))});
